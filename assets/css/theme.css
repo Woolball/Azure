@@ -1,0 +1,593 @@
+/* ===================================================
+   Design tokens
+=================================================== */
+:root {
+    --font-sans: Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+    --font-serif: Libre Baskerville, Georgia, Times, serif;
+    --font-mono: JetBrains Mono, Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
+    --color-darker-gray: rgba(0, 0, 0, 0.9);
+    --color-primary-text: var(--color-darker-gray);
+    --color-secondary-text-dark: rgba(0, 0, 0, 0.64);
+    --color-secondary-text-light: rgba(255, 255, 255, 0.64);
+    --color-secondary-text: var(--color-secondary-text-dark);
+    --color-border: rgba(0, 0, 0, 0.16);
+    --gap: clamp(30px, 2.2rem + 2.4vw, 64px);
+    --head-nav-gap: 32px;
+    --container-width: 1140px;
+    --max-article-width: 700px;
+    --content-font-size: clamp(1.7rem, 0.38vw + 1.4rem, 2rem);
+    --header-spacing: clamp(4.8rem, 4rem + 2.5vw, 8rem);
+    --radius: 4px;
+    --radius-button: 6px;
+    --radius-hero: 8px;
+}
+
+:root.has-light-text {
+    --color-lighter-gray: rgba(0, 0, 0, 0.1);
+    --color-darker-gray: #fff;
+    --color-secondary-text: var(--color-secondary-text-light);
+    --color-border: rgba(255, 255, 255, 0.2);
+}
+
+/* ===================================================
+   Base
+=================================================== */
+body {
+    background-color: var(--background-color);
+}
+
+.gh-main,
+.page-template .gh-main {
+    padding-top: var(--header-spacing);
+    padding-bottom: var(--header-spacing);
+}
+
+.home-template .gh-main {
+    padding-top: clamp(1.2rem, 1rem + 0.625vw, 2rem);
+    padding-bottom: clamp(1.2rem, 1rem + 0.625vw, 2rem);
+}
+
+hr {
+    background-color: transparent;
+}
+
+img {
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+}
+
+/* Inline icons that replace emojis (assets/js/main.js) */
+.bi {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    color: var(--ghost-accent-color);
+}
+
+/* ===================================================
+   Header
+=================================================== */
+.gh-head-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gh-head {
+    font-size: 1.6rem;
+    background-color: transparent;
+}
+
+.gh-head-logo {
+    font-weight: 800;
+}
+
+.gh-head-logo img {
+    max-height: 40px;
+    border: none;
+}
+
+.gh-head-menu,
+.gh-head-link {
+    font-weight: 700;
+}
+
+.is-head-stacked .gh-head-menu::before,
+.is-head-stacked .gh-head-menu::after {
+    background-color: var(--color-border);
+}
+
+.gh-head-menu a {
+    color: inherit;
+}
+
+@media (max-width: 991px) {
+    .is-head-open:not(.is-head-brand):not(.is-head-dark):not(.is-head-transparent) :is(#gh-head, #gh-head .gh-head-actions) {
+        background-color: var(--background-color);
+    }
+}
+
+/* ===================================================
+   Hero (partials/hero.hbs)
+=================================================== */
+.gh-about {
+    margin-bottom: 40px;
+}
+
+.gh-about-content {
+    word-break: break-word;
+}
+
+.gh-about-image {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-hero);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border: none;
+}
+
+.has-image-right .gh-about-image {
+    order: 2;
+}
+
+.gh-about-primary {
+    max-width: 900px;
+    font-size: clamp(3rem, 2.2rem + 2vw, 5rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-about-primary {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-about-primary {
+    font-family: var(--gh-font-heading, var(--font-mono));
+}
+
+.gh-about-primary a,
+.gh-about-secondary a {
+    text-decoration: underline;
+}
+
+.gh-about-secondary {
+    max-width: 720px;
+    font-size: clamp(2.2rem, 0.5vw + 2rem, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -0.008em;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-about-secondary {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-about-secondary {
+    font-family: var(--gh-font-body, var(--font-mono));
+}
+
+.gh-about-primary + .gh-about-secondary {
+    max-width: 640px;
+    margin-top: 20px;
+    font-size: clamp(2rem, 0.36vw + 1.83rem, 2.4rem);
+    font-weight: 450;
+}
+
+.gh-header-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.gh-btn {
+    font-weight: 600;
+    border-radius: var(--radius-button);
+}
+
+.gh-header-buttons .gh-secondary-btn {
+    background-color: transparent;
+    color: var(--color-primary-text);
+    border: 1px solid var(--color-primary-text);
+}
+
+.gh-subscribe-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+    height: 52px;
+    padding: 0 8px 0 24px;
+    margin-top: 40px;
+    font: inherit;
+    font-size: 1.7rem;
+    color: var(--color-secondary-text);
+    cursor: pointer;
+    background-color: var(--color-border);
+    border: 0;
+    border-radius: 72px;
+}
+
+.gh-subscribe-input .gh-btn {
+    font-weight: 700;
+}
+
+/* Side-by-side layout on the homepage */
+.has-side-about .gh-about {
+    margin-top: 48px;
+}
+
+.has-side-about .gh-about.no-image {
+    margin-top: 80px;
+    margin-bottom: 48px;
+}
+
+.has-side-about .gh-about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(4rem, 0.0842rem + 3.9474vw, 6.4rem);
+}
+
+.has-side-about .gh-about.no-image .gh-about-inner {
+    grid-template-columns: 1fr;
+}
+
+@media (max-width: 840px) {
+    .has-side-about .gh-about-inner {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 64px;
+    }
+}
+
+@media (max-width: 767px) {
+    .gh-about-image {
+        aspect-ratio: 16 / 9;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+}
+
+/* ===================================================
+   Article header (partials/article.hbs)
+=================================================== */
+.gh-article-header {
+    position: relative;
+}
+
+.page-template .gh-article-header {
+    margin-top: 0;
+}
+
+/* Small "Projects" / "Writing" label above the title */
+.gh-article-header .gh-article-type {
+    position: absolute;
+    width: 100%;
+    top: -40px;
+    left: 0;
+    margin: 0;
+    padding: 5px 0;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--color-secondary-text);
+    display: inline-block;
+}
+
+/* ===================================================
+   Comments
+=================================================== */
+.gh-comments {
+    margin-top: clamp(4.8rem, 4.64vw + 2.57rem, 10rem);
+}
+
+.gh-comments .gh-comments-title {
+    margin-bottom: 48px;
+    font-weight: 800;
+}
+
+.has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-comments-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-mono-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-comments-title {
+    font-family: var(--gh-font-heading, var(--font-mono));
+}
+
+/* ===================================================
+   Footer
+=================================================== */
+.gh-foot {
+    padding-top: clamp(2.67rem, 1.52vw + 2.06rem, 4rem);
+    padding-bottom: clamp(2.67rem, 1.52vw + 2.06rem, 4rem);
+    white-space: wrap;
+}
+
+.gh-foot-inner {
+    display: flex;
+    width: var(--max-article-width);
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.gh-foot-menu {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.gh-copyright {
+    font-size: 1.4rem;
+}
+
+/* Keep the footer links on one line with dot separators on mobile
+   (Ghost's base styles stack them). */
+@media (max-width: 767px) {
+    .gh-foot-menu .nav {
+        flex-direction: row;
+    }
+
+    .gh-foot-menu .nav li + li {
+        margin-top: 0;
+    }
+
+    .gh-foot-menu .nav li + li::before {
+        display: inline;
+    }
+}
+
+/* ===================================================
+   Section header (partials/section-header.hbs)
+=================================================== */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+}
+
+.section-title {
+    margin: 0;
+}
+
+/* ===================================================
+   Projects (partials/portfolio-card.hbs)
+=================================================== */
+.portfolio {
+    padding: clamp(3rem, 5vw, 6rem) 0;
+}
+
+/* Homepage: two wide cards, then three narrow ones */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: auto;
+    padding-top: 2rem;
+    gap: var(--gap);
+    margin: 0 auto;
+    max-width: var(--container-width);
+}
+
+.portfolio-card:nth-child(1),
+.portfolio-card:nth-child(2) {
+    grid-column: span 3;
+}
+
+.portfolio-card:nth-child(3),
+.portfolio-card:nth-child(4),
+.portfolio-card:nth-child(5) {
+    grid-column: span 2;
+}
+
+.portfolio-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portfolio-content {
+    padding-top: 1.5rem;
+    text-align: left;
+}
+
+.portfolio-title {
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin: 0.5rem 0;
+    color: var(--color-darker-gray);
+}
+
+.portfolio-excerpt {
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: var(--color-secondary-text);
+}
+
+@media (max-width: 991px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .portfolio-card:nth-child(n) {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 767px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-card:nth-child(n) {
+        grid-column: span 1;
+    }
+}
+
+/* /projects page: a plain two-column grid */
+@media (min-width: 768px) {
+    .portfolio-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portfolio-grid.two-col .portfolio-card:nth-child(n) {
+        grid-column: auto;
+    }
+}
+
+/* Listing pages (/projects, /writing) use the full container width */
+.projects-article .gh-article-header,
+.projects-article .gh-content {
+    max-width: var(--container-width);
+}
+
+/* ===================================================
+   Writing (partials/writing-card.hbs)
+=================================================== */
+.writings {
+    padding: clamp(3rem, 5vw, 6rem) 0;
+}
+
+.writings-grid {
+    display: flex;
+    padding-top: 2rem;
+    flex-direction: column;
+    gap: var(--gap);
+    margin: 0 auto;
+}
+
+.writing-card,
+.writing-link {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.writing-link {
+    width: 100%;
+}
+
+.writing-content {
+    flex: 1;
+    max-width: calc(100% - 300px - var(--gap));
+}
+
+.writing-title {
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-darker-gray);
+}
+
+.writing-excerpt {
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: var(--color-secondary-text);
+}
+
+.writing-meta {
+    font-size: 1.4rem;
+    color: var(--color-secondary-text);
+    margin-top: 1rem;
+}
+
+.writing-media {
+    width: 300px;
+    flex-shrink: 0;
+    margin-left: var(--gap);
+}
+
+.writing-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+@media (max-width: 767px) {
+    .writing-link,
+    .writing-card {
+        flex-direction: column;
+    }
+
+    .writing-content {
+        max-width: 100%;
+        padding-top: 15px;
+    }
+
+    .writing-title {
+        margin-top: 5px;
+    }
+
+    .writing-media {
+        width: 100%;
+        margin: 0;
+        order: -1;
+    }
+}
+
+/* ===================================================
+   Contact dialog (partials/contact-dialog.hbs)
+=================================================== */
+.contact-dialog {
+    width: min(90%, var(--max-article-width));
+    padding: 3rem;
+    color: var(--color-primary-text);
+    background: var(--background-color);
+    border: 0;
+    border-radius: var(--radius-button);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.contact-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.contact-dialog .gh-content h2 {
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-weight: 800;
+}
+
+.contact-dialog-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    padding: 0 0.8rem;
+    font-size: 4rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+/* ===================================================
+   Container widths
+=================================================== */
+@media (max-width: 1032px) {
+    :root {
+        --container-width: 960px;
+    }
+}
+
+@media (max-width: 991px) {
+    :root {
+        --container-width: 728px;
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --container-width: 100%;
+    }
+}

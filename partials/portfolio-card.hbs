@@ -1,0 +1,25 @@
+{{!-- A project: a page tagged #portfolio-case. Used on the homepage and the /projects page. --}}
+<article class="portfolio-card">
+    <a href="{{url}}" class="portfolio-link">
+        <div class="portfolio-image">
+            {{#if feature_image}}
+                <img
+                    srcset="{{img_url feature_image size="s" format="webp"}} 300w,
+                            {{img_url feature_image size="m" format="webp"}} 720w,
+                            {{img_url feature_image size="l" format="webp"}} 960w"
+                    sizes="(max-width: 767px) 100vw, 50vw"
+                    src="{{img_url feature_image size="m" format="webp"}}"
+                    alt="{{feature_image_alt}}"
+                    loading="lazy">
+            {{else}}
+                <div class="portfolio-image-placeholder"></div>
+            {{/if}}
+        </div>
+        <div class="portfolio-content">
+            <h3 class="portfolio-title">{{title}}</h3>
+            {{#if custom_excerpt}}
+                <div class="portfolio-excerpt">{{custom_excerpt}}</div>
+            {{/if}}
+        </div>
+    </a>
+</article>

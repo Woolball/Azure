@@ -1,6 +1,5 @@
 const {series, parallel, watch, src, dest} = require('gulp');
 const pump = require('pump');
-const fs = require('fs');
 const order = require('ordered-read-streams');
 
 // gulp plugins and utils
@@ -51,18 +50,13 @@ function css(done) {
 }
 
 function getJsFiles(version) {
-    const jsFiles = [
-        src(`node_modules/@tryghost/shared-theme-assets/assets/js/${version}/lib/**/*.js`),
+    return [
+        // Shared Ghost theme scripts used here: menu, nav dropdown, image lightbox, responsive video
+        src([`node_modules/@tryghost/shared-theme-assets/assets/js/${version}/lib/**/*.js`,
+            `!node_modules/@tryghost/shared-theme-assets/assets/js/${version}/lib/pagination.js`]),
         src(`node_modules/@tryghost/shared-theme-assets/assets/js/${version}/main.js`),
+        src('assets/js/main.js')
     ];
-
-    if (fs.existsSync(`assets/js/lib`)) {
-        jsFiles.push(src(`assets/js/lib/*.js`));
-    }
-
-    jsFiles.push(src(`assets/js/main.js`));
-
-    return jsFiles;
 }
 
 function js(done) {

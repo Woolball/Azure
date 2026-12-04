@@ -1,0 +1,19 @@
+{{!-- Contact dialog, opened by any .contact-me-btn or link to #contact (see assets/js/main.js).
+     The address from the "Contact email" theme setting is split in two so it isn't
+     printed as a plain email address; the script joins it on click. --}}
+{{#if @custom.contact_email}}
+    {{#split @custom.contact_email separator="@" as |parts|}}
+        <dialog id="contact" class="contact-dialog" aria-labelledby="contact-title">
+            <div class="gh-content">
+                <form method="dialog">
+                    <button class="contact-dialog-close" aria-label="Close">&times;</button>
+                </form>
+                <h2 id="contact-title">Contact</h2>
+                <p>
+                    Want to work together or have a chat?
+                    <a href="#contact" class="contact-email" data-user="{{parts.[0]}}" data-domain="{{parts.[1]}}">Email me!</a>
+                </p>
+            </div>
+        </dialog>
+    {{/split}}
+{{/if}}

@@ -1,0 +1,8 @@
+<div class="gh-header-buttons">
+    {{#if @custom.primary_cta_label}}
+        <a href="{{#if @custom.primary_cta_link}}{{@custom.primary_cta_link}}{{else}}#contact{{/if}}" class="gh-btn gh-primary-btn contact-me-btn">{{@custom.primary_cta_label}}</a>
+    {{/if}}
+    {{#if @custom.secondary_cta_label}}
+        <a href="{{#if @custom.secondary_cta_link}}{{@custom.secondary_cta_link}}{{else}}#{{/if}}" class="gh-btn gh-secondary-btn">{{@custom.secondary_cta_label}}</a>
+    {{/if}}
+</div>

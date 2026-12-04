@@ -1,0 +1,42 @@
+{{!-- Homepage hero: site cover image + headline, intro and call-to-action buttons.
+     "Image Right" is handled in CSS (.has-image-right), so the markup exists once. --}}
+<section class="gh-about gh-outer{{#unless @site.cover_image}} no-image{{/unless}}">
+    <div class="gh-about-inner gh-inner">
+        {{#if @site.cover_image}}
+            <img class="gh-about-image"
+                srcset="{{img_url @site.cover_image size="m" format="webp"}} 720w,
+                        {{img_url @site.cover_image size="l" format="webp"}} 960w,
+                        {{img_url @site.cover_image size="xl" format="webp"}} 1200w"
+                sizes="(max-width: 840px) 100vw, 540px"
+                src="{{img_url @site.cover_image size="l" format="webp"}}"
+                alt="{{@site.title}}"
+                fetchpriority="high">
+        {{/if}}
+
+        <div class="gh-about-content">
+            <div class="gh-about-content-inner">
+                {{#if @custom.primary_header}}
+                    <h1 class="gh-about-primary">{{{@custom.primary_header}}}</h1>
+                {{/if}}
+                {{#if @custom.secondary_header}}
+                    <p class="gh-about-secondary">{{{@custom.secondary_header}}}</p>
+                {{/if}}
+
+                {{#if @custom.primary_cta_label}}
+                    {{> "hero-buttons"}}
+                {{else if @custom.secondary_cta_label}}
+                    {{> "hero-buttons"}}
+                {{/if}}
+
+                {{#if @site.members_enabled}}
+                    {{#unless @member}}
+                        <button class="gh-subscribe-input" type="button" data-portal="signup">
+                            Your email address
+                            <span class="gh-btn gh-primary-btn">Subscribe</span>
+                        </button>
+                    {{/unless}}
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</section>

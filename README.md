@@ -4,6 +4,8 @@ Azure is a minimal theme for [Ghost](https://github.com/TryGhost/Ghost) focused 
 
 **Demo: https://halabi.me**
 
+Requires Ghost 6.
+
 ## Installation
 
 1. [Download the theme ZIP file](https://github.com/Woolball/Azure/raw/main/dist/azure.zip)
@@ -19,6 +21,9 @@ Azure is a minimal theme for [Ghost](https://github.com/TryGhost/Ghost) focused 
 - Writing section for your blog posts
 - Multiple navigation layout options
 - Custom typography options
+- Built-in contact pop-up (the address is never printed as plain text)
+- Emojis such as 🔍 🛠️ 🚀 in the homepage intro and content shown as accent-coloured icons
+- Responsive WebP images, self-hosted fonts and no third-party requests
 
 ## Content Setup
 
@@ -64,11 +69,11 @@ Customize the theme by navigating to `Design & branding` in Ghost. The following
   - Elegant serif 
   - Consistent mono
 - **Footer Text**: Customize the text in the footer (defaults to site name + current year)
+- **Contact Email**: Address shown in the contact pop-up. The primary CTA button and any link to `#contact` open it. Leave empty to turn it off
 
 ### Navigation
 
 - **Navigation Layout**: Choose from Logo on the left (default), Logo in the middle, or Stacked
-- **Navigation Alignment**: Set to Left (default) or Right
 
 ### Homepage Settings
 
@@ -79,7 +84,7 @@ Customize the theme by navigating to `Design & branding` in Ghost. The following
 ### Call-to-Action Buttons
 
 - **Primary CTA Label**: Text for the main CTA button
-- **Primary CTA Link**: URL for the main CTA button (e.g., `/contact`)
+- **Primary CTA Link**: URL for the main CTA button. When a contact email is set, this button opens the contact pop-up instead
 - **Secondary CTA Label**: Text for the secondary CTA button
 - **Secondary CTA Link**: URL for the secondary CTA button (e.g., `/services`)
 
@@ -92,33 +97,18 @@ Customize the theme by navigating to `Design & branding` in Ghost. The following
 - **Writings Section Title**: Customize the writings section heading (default: "Writing")
 - **Writings Page URL**: Set the URL for the full writings page (default: "/writing")
 
-## Optional Features
-
-Azure includes support for several optional features that can be enabled through Ghost's code injection:
-
-- [Contact Modal](docs/features/contact-modal.md) - Display a contact form when users click on your CTA buttons
-- [Emoji to Icons Conversion](docs/features/emoji-to-icons.md) - Automatically convert emojis to Bootstrap icons
-
 ## Development
 
-This theme uses Gulp and PostCSS for style compilation. Ensure you have the following installed:
-- [Node.js](https://nodejs.org/)
-- [Gulp](https://gulpjs.com)
-
-Setup and development workflow:
+This theme uses Gulp and PostCSS. You need [Node.js](https://nodejs.org/).
 
 ```bash
-# Install dependencies
-npm install
-
-# Build and watch for changes
-gulp dev
-
-# Generate distribution ZIP
-gulp zip
+npm ci          # install dependencies
+npm run dev     # build and watch for changes
+npm test        # validate the theme with gscan
+npm run zip     # build dist/azure.zip
 ```
 
-CSS files in `/assets/css/` are automatically compiled to `/assets/built/`. 
+`assets/css/screen.css` (Ghost base styles, `fonts.css`, `theme.css`, `article.css`) and `assets/js/main.js` are compiled to `assets/built/`.
 
 The `gulp zip` command packages the theme files into `dist/azure.zip`, ready for upload to your Ghost site.
 
@@ -132,4 +122,4 @@ Copyright (c) 2025 Ammar Halabi - Released under the [MIT license](LICENSE).
 
 ## Acknowledgements
 
-This theme is loosely based on the [Solo theme](https://github.com/TryGhost/Solo), and inspired by [Medium](https://medium.com).
+This theme is loosely based on the [Solo theme](https://github.com/TryGhost/Solo), and inspired by [Medium](https://medium.com). Icons from [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).

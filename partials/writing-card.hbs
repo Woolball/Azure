@@ -1,0 +1,27 @@
+{{!-- A writing post. Used on the homepage and the /writing page. --}}
+<article class="writing-card">
+    <a href="{{url}}" class="writing-link">
+        <div class="writing-content">
+            <h3 class="writing-title">{{title}}</h3>
+            {{#if excerpt}}
+                <div class="writing-excerpt">{{excerpt}}</div>
+            {{/if}}
+            <div class="writing-meta">
+                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM D, YYYY"}}</time>
+            </div>
+        </div>
+        <div class="writing-media">
+            {{#if feature_image}}
+                <img
+                    srcset="{{img_url feature_image size="s" format="webp"}} 300w,
+                            {{img_url feature_image size="m" format="webp"}} 720w"
+                    sizes="(max-width: 767px) 100vw, 300px"
+                    src="{{img_url feature_image size="m" format="webp"}}"
+                    alt="{{feature_image_alt}}"
+                    loading="lazy">
+            {{else}}
+                <div class="writing-media-placeholder"></div>
+            {{/if}}
+        </div>
+    </a>
+</article>

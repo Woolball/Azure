@@ -5,9 +5,7 @@
 
 /* Constrain main article elements for optimal readability */
 .gh-article-header,
-.gh-content,
-.gh-article-meta,
-.gh-article-footer {
+.gh-content {
     max-width: var(--max-article-width);
     width: 100%;
     margin-left: auto;
@@ -63,20 +61,6 @@
     margin-top: 1.8rem;
 }
 
-/* Article Meta Info: Clear and accessible styling */
-.gh-article-meta {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 1.4rem;
-    color: var(--color-secondary-text);
-}
-
-/* Article Footer: Sufficient separation from content */
-.gh-article-footer {
-    margin-top: 5rem;
-}
-
 /* ============================================
    Typography Overrides for Article Content
 ============================================ */
@@ -98,13 +82,11 @@
 }
 
 .gh-content h1 {
-    /* font-family: "Playfair Display", var(--font-serif); */
     font-size: 48px;
     margin-bottom: 8px;
 }
 
 .gh-content h2 {
-    /* font-family: "Lato", var(--font-sans); */
     font-size: 32px;
     line-height: 1.25;
     letter-spacing: -0.03em;
@@ -112,7 +94,6 @@
 }
 
 .gh-content h3 {
-    /* font-family: var(--font-sans); */
     font-size: 28px;
     margin-top: 4rem;
     margin-bottom: 1.2rem;
@@ -122,8 +103,6 @@
    Paragraphs
 ------------------------------- */
 .gh-content p {
-    /* font-family: 'Lora', var(--font-serif); */
-    /* font-size: 21px; */
     line-height: 1.58;
     letter-spacing: -0.03px;
     margin-top: 3rem;  /* default max value */
@@ -134,7 +113,6 @@
    Blockquotes
 ------------------------------- */
 .gh-content blockquote {
-    /* font-family: "Playfair Display", var(--font-serif); */
     font-size: 2.8rem;  /* default max from clamp(2.5rem, 2.5vw, 2.8rem) */
     color: rgba(0, 0, 0, 0.68);
     margin-top: 3.5rem;  /* default max from clamp(3rem, 2.5vw, 4.8rem) */
@@ -146,7 +124,6 @@
    Inline Code
 ------------------------------- */
 .gh-content code {
-    /* font-family: Menlo, Monaco, "Courier New", Courier, monospace; */
     background: rgba(0, 0, 0, 0.05);
     padding: 3px 5px;
     font-size: 18px;
@@ -159,7 +136,6 @@
 .gh-content pre {
     background: rgba(0, 0, 0, 0.05);
     padding: 20px;
-    /* font-family: Menlo, Monaco, "Courier New", Courier, monospace; */
     font-size: 16px;
     overflow-x: auto;
 }
@@ -173,8 +149,6 @@
     background-color: lavender;
 }
 
-
-
 /* Link Hover State: Underline links on hover for better interactivity */
 .gh-content a:hover {
     text-decoration: underline;
@@ -183,9 +157,8 @@
 /* ============================================
    Fix Inherited Grid Constraints
 ============================================ */
-/* Override Ghost’s grid settings for posts and pages */
+/* Posts and pages use a single centred column, not Ghost's canvas grid */
 .gh-canvas {
-    grid-column: 1 / -1 !important;
     display: block;
 }
 
