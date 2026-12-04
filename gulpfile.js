@@ -79,7 +79,7 @@ function zipper(done) {
     const filename = require('./package.json').name + '.zip';
 
     pump([
-        src(['**', '!node_modules', '!node_modules/**', '!dist', '!dist/**', '!yarn-error.log'], {encoding: false}),
+        src(['**', '!node_modules', '!node_modules/**', '!dist', '!dist/**', '!dev', '!dev/**', '!CLAUDE.md', '!yarn-error.log'], {encoding: false}),
         zip(filename),
         dest('dist/')
     ], handleError(done));
