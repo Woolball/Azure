@@ -1,19 +1,19 @@
 {{!-- Contact dialog, opened by any .contact-me-btn or link to #contact (see assets/js/main.js).
      The address from the "Contact email" theme setting is split in two so it isn't
-     printed as a plain email address; the script joins it on click. --}}
+     printed as a plain email address; the script joins it into the button's mailto link. --}}
 {{#if @custom.contact_email}}
     {{#split @custom.contact_email separator="@" as |parts|}}
         <dialog id="contact" class="contact-dialog" aria-labelledby="contact-title">
-            <div class="gh-content">
+            <div class="contact-dialog-header">
+                <h2 id="contact-title" class="contact-dialog-title">Get in touch</h2>
                 <form method="dialog">
-                    <button class="contact-dialog-close" aria-label="Close">&times;</button>
+                    <button class="contact-dialog-close" aria-label="Close">
+                        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>
+                    </button>
                 </form>
-                <h2 id="contact-title">Contact</h2>
-                <p>
-                    Want to work together or have a chat?
-                    <a href="#contact" class="contact-email" data-user="{{parts.[0]}}" data-domain="{{parts.[1]}}">Email me!</a>
-                </p>
             </div>
+            <p class="contact-dialog-text">Tell me a little about your product, team or question, and I'll get back to you.</p>
+            <a href="#contact" class="gh-btn gh-primary-btn contact-email" data-user="{{parts.[0]}}" data-domain="{{parts.[1]}}">Email me</a>
         </dialog>
     {{/split}}
 {{/if}}

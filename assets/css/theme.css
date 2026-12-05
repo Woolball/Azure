@@ -15,6 +15,7 @@
     --head-nav-gap: 32px;
     --container-width: 1140px;
     --max-article-width: 700px;
+    --dialog-width: 460px;
     --content-font-size: clamp(1.7rem, 0.38vw + 1.4rem, 2rem);
     --header-spacing: clamp(4.8rem, 4rem + 2.5vw, 8rem);
     --radius: 4px;
@@ -539,7 +540,7 @@ img {
    Contact dialog (partials/contact-dialog.hbs)
 =================================================== */
 .contact-dialog {
-    width: min(90%, var(--max-article-width));
+    width: min(90%, var(--dialog-width));
     padding: 3rem;
     color: var(--color-primary-text);
     background: var(--background-color);
@@ -552,23 +553,50 @@ img {
     background-color: rgba(0, 0, 0, 0.6);
 }
 
-.contact-dialog .gh-content h2 {
-    margin-top: 0;
-    margin-bottom: 2rem;
-    font-weight: 800;
+/* Title and close button share one row; the button's padding hangs into the
+   dialog padding so the icon lines up with the text edge. */
+.contact-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+}
+
+.contact-dialog-title {
+    margin: 0;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .contact-dialog-close {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
-    padding: 0 0.8rem;
-    font-size: 4rem;
-    line-height: 1;
-    color: inherit;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: -1.2rem;
+    padding: 0;
+    color: var(--color-secondary-text);
     cursor: pointer;
     background: transparent;
-    border: none;
+    border: 0;
+    border-radius: var(--radius-button);
+}
+
+.contact-dialog-close:hover {
+    color: var(--color-primary-text);
+    background-color: var(--color-lighter-gray);
+}
+
+.contact-dialog-close svg {
+    fill: currentColor;
+}
+
+.contact-dialog-text {
+    margin: 1.2rem 0 2.4rem;
+    font-size: 1.7rem;
+    line-height: 1.5;
+    color: var(--color-secondary-text);
 }
 
 /* ===================================================
