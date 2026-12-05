@@ -1,28 +1,28 @@
-{{!-- A single post or page. `eyebrow` is the small label above the title. --}}
-<main class="gh-main gh-outer">
-    <div class="gh-inner">
-        <article class="gh-article {{post_class}}">
-            <header class="gh-article-header">
-                {{#if eyebrow}}
-                    <p class="gh-article-type">{{eyebrow}}</p>
-                {{/if}}
-                <h1 class="gh-article-title">{{title}}</h1>
-                {{#if custom_excerpt}}
-                    <p class="gh-article-excerpt">{{custom_excerpt}}</p>
-                {{/if}}
-                {{> "feature-image"}}
-            </header>
-
-            <section class="gh-content">
-                {{content}}
-            </section>
-
-            {{#if comments}}
-                <div class="gh-comments">
-                    <h2 class="gh-comments-title">{{comment_count empty="" single="comment" plural="comments"}}</h2>
-                    {{comments title="" count=false}}
-                </div>
+{{!-- A single post or page. `eyebrow` is the small label above the title.
+     Header, content and comments sit on Ghost's canvas grid: a reading column,
+     with room for wide and full-width image cards. --}}
+<main class="gh-main">
+    <article class="gh-article {{post_class}}">
+        <header class="gh-article-header gh-canvas">
+            {{#if eyebrow}}
+                <p class="gh-article-type">{{eyebrow}}</p>
             {{/if}}
-        </article>
-    </div>
+            <h1 class="gh-article-title">{{title}}</h1>
+            {{#if custom_excerpt}}
+                <p class="gh-article-excerpt">{{custom_excerpt}}</p>
+            {{/if}}
+            {{> "feature-image"}}
+        </header>
+
+        <section class="gh-content gh-canvas">
+            {{content}}
+        </section>
+
+        {{#if comments}}
+            <div class="gh-comments gh-canvas">
+                <h2 class="gh-comments-title">{{comment_count empty="" single="comment" plural="comments"}}</h2>
+                {{comments title="" count=false}}
+            </div>
+        {{/if}}
+    </article>
 </main>

@@ -146,6 +146,45 @@ hr {
     }
 }
 
+/* Members are off, so the header has no buttons: drop their empty grid
+   column and its gap, which gives the menu room for every link at 768px */
+.is-head-left-logo .gh-head-inner:not(:has(.gh-head-members)) {
+    grid-template-columns: auto 1fr;
+}
+
+.gh-head-actions:not(:has(.gh-head-members)) {
+    display: none;
+}
+
+/* Burger: a 44px touch target. Ghost draws it at 30px, so the lines move
+   7px in and the negative margin keeps them on the same right edge. */
+.gh-burger {
+    width: var(--tap-target);
+    height: var(--tap-target);
+    margin-right: -10px;
+}
+
+.gh-burger::before,
+.gh-burger::after {
+    left: 10px;
+}
+
+.gh-burger::before {
+    top: 18px;
+}
+
+.gh-burger::after {
+    bottom: 18px;
+}
+
+.is-head-open .gh-burger::before {
+    top: 22px;
+}
+
+.is-head-open .gh-burger::after {
+    bottom: 21px;
+}
+
 @media (max-width: 991px) {
     .is-head-open:not(.is-head-brand):not(.is-head-dark):not(.is-head-transparent) :is(#gh-head, #gh-head .gh-head-actions) {
         background-color: var(--background-color);
@@ -477,7 +516,6 @@ hr {
 }
 
 .writing-media-placeholder {
-    aspect-ratio: 16 / 9;
     border-radius: var(--radius);
 }
 
@@ -551,21 +589,27 @@ hr {
     }
 }
 
-/* /projects page: a plain two-column grid */
+/* /projects page: cards in pairs (on a 4-column grid, so an odd last card
+   can sit centred under the pairs rather than hang on the left) */
 @media (min-width: 768px) {
     .portfolio-grid.two-col {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .portfolio-grid.two-col .portfolio-card:nth-child(n) {
-        grid-column: auto;
+        grid-column: span 2;
+    }
+
+    .portfolio-grid.two-col .portfolio-card:last-child:nth-child(odd) {
+        grid-column: 2 / span 2;
     }
 }
 
-/* Listing pages (/projects, /writing) use the full container width */
-.projects-article .gh-article-header,
-.projects-article .gh-content {
-    max-width: var(--container-width);
+/* Homepage on tablets: the pairs grid, so centre an odd last card there too */
+@media (min-width: 768px) and (max-width: 991px) {
+    .portfolio-card:last-child:nth-child(odd) {
+        grid-column: 2 / span 2;
+    }
 }
 
 /* ===================================================
@@ -597,7 +641,7 @@ hr {
 
 .writing-content {
     flex: 1;
-    max-width: calc(100% - 300px - var(--gap));
+    max-width: calc(100% - var(--writing-thumb-width) - var(--gap));
 }
 
 .writing-title {
@@ -620,16 +664,18 @@ hr {
     margin-top: var(--space-2xs);
 }
 
+/* A small 3:2 thumbnail on wide screens, so the text sets the row height */
 .writing-media {
-    width: 300px;
+    width: var(--writing-thumb-width);
     flex-shrink: 0;
     margin-left: var(--gap);
 }
 
-.writing-media img {
+.writing-media img,
+.writing-media-placeholder {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
 }
 
@@ -652,6 +698,11 @@ hr {
         width: 100%;
         margin: 0;
         order: -1;
+    }
+
+    .writing-media img,
+    .writing-media-placeholder {
+        aspect-ratio: 16 / 9;
     }
 }
 

@@ -75,6 +75,8 @@
     /* Layout */
     --container-width: 1140px;
     --max-article-width: 700px;
+    --content-width: var(--max-article-width); /* Ghost's canvas grid reads this */
+    --writing-thumb-width: 200px;
     --dialog-width: 460px;
     --gap: var(--space-m-xl);              /* page gutter and grid gap */
     --head-nav-gap: var(--space-m);
@@ -83,6 +85,7 @@
     /* Interaction */
     --focus-ring: 2px solid var(--ghost-accent-color);
     --focus-ring-offset: 3px;
+    --tap-target: 44px;      /* minimum comfortable touch size */
     --duration-fast: 150ms;  /* hovers and presses */
     --duration-base: 200ms;  /* dialog fade */
     --ease-out: cubic-bezier(0.2, 0, 0, 1);
