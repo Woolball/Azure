@@ -10,7 +10,7 @@
             {{#if posts}}
                 <section class="gh-section writings">
                     <div class="writings-grid">
-                        {{#foreach posts}}{{> "writing-card"}}{{/foreach}}
+                        {{#foreach posts}}{{> "writing-card" title_tag="h2"}}{{/foreach}}
                     </div>
                 </section>
             {{/if}}

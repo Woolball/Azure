@@ -10,7 +10,7 @@
             {{#if pages}}
                 <section class="gh-section portfolio">
                     <div class="portfolio-grid two-col">
-                        {{#foreach pages}}{{> "portfolio-card"}}{{/foreach}}
+                        {{#foreach pages}}{{> "portfolio-card" title_tag="h2"}}{{/foreach}}
                     </div>
                 </section>
             {{/if}}

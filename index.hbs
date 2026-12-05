@@ -10,7 +10,7 @@
                 <div class="gh-inner">
                     {{> "section-header" title=@custom.portfolio_title see_all_url=@custom.portfolio_link}}
                     <div class="portfolio-grid">
-                        {{#foreach pages}}{{> "portfolio-card"}}{{/foreach}}
+                        {{#foreach pages}}{{> "portfolio-card" title_tag="h3"}}{{/foreach}}
                     </div>
                 </div>
             </section>
@@ -23,7 +23,7 @@
                 <div class="gh-inner">
                     {{> "section-header" title=@custom.writings_title see_all_url=@custom.writings_link}}
                     <div class="writings-grid">
-                        {{#foreach posts}}{{> "writing-card"}}{{/foreach}}
+                        {{#foreach posts}}{{> "writing-card" title_tag="h3"}}{{/foreach}}
                     </div>
                 </div>
             </section>

@@ -1,8 +1,9 @@
-{{!-- A writing post. Used on the homepage and the /writing page. --}}
+{{!-- A writing post. Used on the homepage and the /writing page.
+     title_tag: heading level for the title, h3 under a section heading, h2 directly under the page h1. --}}
 <article class="writing-card">
     <a href="{{url}}" class="writing-link">
         <div class="writing-content">
-            <h3 class="writing-title">{{title}}</h3>
+            <{{title_tag}} class="writing-title">{{title}}</{{title_tag}}>
             {{#if excerpt}}
                 <div class="writing-excerpt">{{excerpt}}</div>
             {{/if}}

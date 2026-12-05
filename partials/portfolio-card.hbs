@@ -1,4 +1,5 @@
-{{!-- A project: a page tagged #portfolio-case. Used on the homepage and the /projects page. --}}
+{{!-- A project: a page tagged #portfolio-case. Used on the homepage and the /projects page.
+     title_tag: heading level for the title, h3 under a section heading, h2 directly under the page h1. --}}
 <article class="portfolio-card">
     <a href="{{url}}" class="portfolio-link">
         <div class="portfolio-image">
@@ -16,7 +17,7 @@
             {{/if}}
         </div>
         <div class="portfolio-content">
-            <h3 class="portfolio-title">{{title}}</h3>
+            <{{title_tag}} class="portfolio-title">{{title}}</{{title_tag}}>
             {{#if custom_excerpt}}
                 <div class="portfolio-excerpt">{{custom_excerpt}}</div>
             {{/if}}
