@@ -12,8 +12,14 @@ body {
 }
 
 .home-template .gh-main {
-    padding-top: clamp(1.2rem, 1rem + 0.625vw, 2rem);
-    padding-bottom: clamp(1.2rem, 1rem + 0.625vw, 2rem);
+    padding-top: var(--space-xs-s);
+    padding-bottom: var(--space-xs-s);
+}
+
+/* Balanced lines keep a heading from ending on one stranded word */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--weight-bold);
+    text-wrap: balance;
 }
 
 hr {
@@ -49,16 +55,16 @@ hr {
 .gh-head-logo-wrapper {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: var(--space-2xs);
 }
 
 .gh-head {
-    font-size: 1.6rem;
+    font-size: var(--step--1);
     background-color: transparent;
 }
 
 .gh-head-logo {
-    font-weight: 800;
+    font-weight: var(--weight-semibold);
 }
 
 .gh-head-logo img {
@@ -67,7 +73,7 @@ hr {
 
 .gh-head-menu,
 .gh-head-link {
-    font-weight: 700;
+    font-weight: var(--weight-semibold);
 }
 
 .is-head-stacked .gh-head-menu::before,
@@ -115,8 +121,8 @@ hr {
 
     #gh-head .nav {
         flex-wrap: wrap;
-        gap: 0.8rem 2.4rem;
-        padding-bottom: 1.6rem;
+        gap: var(--space-2xs) var(--space-m);
+        padding-bottom: var(--space-s);
     }
 
     #gh-head .nav li {
@@ -125,7 +131,7 @@ hr {
     }
 
     #gh-head .nav a {
-        font-size: 1.6rem;
+        font-size: var(--step--1);
     }
 }
 
@@ -139,7 +145,7 @@ hr {
    Hero (partials/hero.hbs)
 =================================================== */
 .gh-about {
-    margin-bottom: 40px;
+    margin-bottom: var(--space-l);
 }
 
 .gh-about-content {
@@ -159,9 +165,9 @@ hr {
 
 .gh-about-primary {
     max-width: 900px;
-    font-size: clamp(3rem, 2.2rem + 2vw, 5rem);
-    font-weight: 800;
-    line-height: 1.2;
+    font-size: var(--step-5);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
 }
 
 .has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-about-primary {
@@ -179,9 +185,8 @@ hr {
 
 .gh-about-secondary {
     max-width: 720px;
-    font-size: clamp(2.2rem, 0.5vw + 2rem, 2.8rem);
-    font-weight: 500;
-    letter-spacing: -0.008em;
+    font-size: var(--step-2);
+    font-weight: var(--weight-medium);
 }
 
 .has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-about-secondary {
@@ -194,20 +199,20 @@ hr {
 
 .gh-about-primary + .gh-about-secondary {
     max-width: 640px;
-    margin-top: 20px;
-    font-size: clamp(2rem, 0.36vw + 1.83rem, 2.4rem);
-    font-weight: 450;
+    margin-top: var(--space-s);
+    font-size: var(--step-1);
+    font-weight: var(--weight-regular);
 }
 
 .gh-header-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1.5rem;
+    gap: var(--space-2xs);
+    margin-top: var(--space-xs);
 }
 
 .gh-btn {
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     border-radius: var(--radius-button);
 }
 
@@ -239,10 +244,10 @@ hr {
     width: 100%;
     max-width: 480px;
     height: 52px;
-    padding: 0 8px 0 24px;
-    margin-top: 40px;
+    padding: 0 var(--space-2xs) 0 var(--space-m);
+    margin-top: var(--space-l);
     font: inherit;
-    font-size: 1.7rem;
+    font-size: var(--step-0);
     color: var(--color-secondary-text);
     cursor: pointer;
     background-color: var(--color-border);
@@ -251,23 +256,23 @@ hr {
 }
 
 .gh-subscribe-input .gh-btn {
-    font-weight: 700;
+    font-weight: var(--weight-semibold);
 }
 
 /* Side-by-side layout on the homepage */
 .has-side-about .gh-about {
-    margin-top: 48px;
+    margin-top: var(--space-l-xl);
 }
 
 .has-side-about .gh-about.no-image {
-    margin-top: 80px;
-    margin-bottom: 48px;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-xl);
 }
 
 .has-side-about .gh-about-inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(4rem, 0.0842rem + 3.9474vw, 6.4rem);
+    gap: var(--space-l-xl);
 }
 
 .has-side-about .gh-about.no-image .gh-about-inner {
@@ -279,7 +284,7 @@ hr {
     .has-side-about .gh-about-inner {
         display: flex;
         flex-direction: column-reverse;
-        gap: 64px;
+        gap: var(--space-xl);
     }
 
     .gh-about-image {
@@ -302,9 +307,9 @@ hr {
 
 /* Small "Projects" / "Writing" label above the title */
 .gh-article-header .gh-article-type {
-    margin: 0 0 0.8rem;
-    font-size: 1.6rem;
-    font-weight: 500;
+    margin: 0 0 var(--space-2xs);
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
     color: var(--color-secondary-text);
 }
 
@@ -312,12 +317,11 @@ hr {
    Comments
 =================================================== */
 .gh-comments {
-    margin-top: clamp(4.8rem, 4.64vw + 2.57rem, 10rem);
+    margin-top: var(--space-xl-2xl);
 }
 
 .gh-comments .gh-comments-title {
-    margin-bottom: 48px;
-    font-weight: 800;
+    margin-bottom: var(--space-xl);
 }
 
 .has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-comments-title {
@@ -332,8 +336,8 @@ hr {
    Footer
 =================================================== */
 .gh-foot {
-    padding-top: clamp(2.67rem, 1.52vw + 2.06rem, 4rem);
-    padding-bottom: clamp(2.67rem, 1.52vw + 2.06rem, 4rem);
+    padding-top: var(--space-m-l);
+    padding-bottom: var(--space-m-l);
     white-space: wrap;
 }
 
@@ -342,19 +346,19 @@ hr {
     width: 100%;
     max-width: var(--max-article-width);
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2xs);
     align-items: center;
-    padding-top: 16px;
+    padding-top: var(--space-xs);
     border-top: 1px solid var(--color-border);
 }
 
 .gh-foot-menu {
-    font-size: 1.6rem;
-    font-weight: 700;
+    font-size: var(--step--1);
+    font-weight: var(--weight-semibold);
 }
 
 .gh-copyright {
-    font-size: 1.4rem;
+    font-size: var(--step--2);
 }
 
 /* Keep the footer links in a row on mobile (Ghost's base styles stack them),
@@ -362,7 +366,7 @@ hr {
 @media (max-width: 767px) {
     .gh-foot-menu .nav {
         flex-direction: row;
-        column-gap: 2.4rem;
+        column-gap: var(--space-m);
     }
 
     .gh-foot-menu .nav li + li {
@@ -378,18 +382,19 @@ hr {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--color-border);
-    margin-bottom: 2rem;
-    padding-bottom: 0.8rem;
+    margin-bottom: var(--space-s);
+    padding-bottom: var(--space-2xs);
 }
 
 .section-title {
     margin: 0;
+    font-size: var(--step-2);
 }
 
 .see-all-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: var(--space-3xs);
 }
 
 .see-all-icon {
@@ -402,7 +407,7 @@ hr {
    Projects (partials/portfolio-card.hbs)
 =================================================== */
 .portfolio {
-    padding: clamp(3rem, 5vw, 6rem) 0;
+    padding: var(--space-m-xl) 0;
 }
 
 /* Homepage: two wide cards, then three narrow ones */
@@ -410,7 +415,7 @@ hr {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     grid-auto-rows: auto;
-    padding-top: 2rem;
+    padding-top: var(--space-s);
     gap: var(--gap);
     margin: 0 auto;
     max-width: var(--container-width);
@@ -458,14 +463,15 @@ hr {
 }
 
 .portfolio-content {
-    padding-top: 1.5rem;
+    padding-top: var(--space-xs);
     text-align: left;
 }
 
 .portfolio-title {
-    font-size: 2.4rem;
-    font-weight: 600;
-    margin: 0.5rem 0;
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    margin: var(--space-3xs) 0;
     color: var(--color-darker-gray);
 }
 
@@ -493,8 +499,8 @@ hr {
 }
 
 .portfolio-excerpt {
-    font-size: 1.8rem;
-    line-height: 1.4;
+    font-size: var(--step-0);
+    line-height: var(--leading-snug);
     color: var(--color-secondary-text);
 }
 
@@ -539,12 +545,12 @@ hr {
    Writing (partials/writing-card.hbs)
 =================================================== */
 .writings {
-    padding: clamp(3rem, 5vw, 6rem) 0;
+    padding: var(--space-m-xl) 0;
 }
 
 .writings-grid {
     display: flex;
-    padding-top: 2rem;
+    padding-top: var(--space-s);
     flex-direction: column;
     gap: var(--gap);
     margin: 0 auto;
@@ -568,22 +574,23 @@ hr {
 }
 
 .writing-title {
-    font-size: 2.4rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-3xs);
     color: var(--color-darker-gray);
 }
 
 .writing-excerpt {
-    font-size: 1.8rem;
-    line-height: 1.4;
+    font-size: var(--step-0);
+    line-height: var(--leading-snug);
     color: var(--color-secondary-text);
 }
 
 .writing-meta {
-    font-size: 1.4rem;
+    font-size: var(--step--2);
     color: var(--color-secondary-text);
-    margin-top: 1rem;
+    margin-top: var(--space-2xs);
 }
 
 .writing-media {
@@ -607,11 +614,11 @@ hr {
 
     .writing-content {
         max-width: 100%;
-        padding-top: 15px;
+        padding-top: var(--space-xs);
     }
 
     .writing-title {
-        margin-top: 5px;
+        margin-top: var(--space-3xs);
     }
 
     .writing-media {
@@ -626,7 +633,7 @@ hr {
 =================================================== */
 .contact-dialog {
     width: min(90%, var(--dialog-width));
-    padding: 3rem;
+    padding: var(--space-m);
     color: var(--color-primary-text);
     background: var(--background-color);
     border: 0;
@@ -644,14 +651,14 @@ hr {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.6rem;
+    gap: var(--space-s);
 }
 
 .contact-dialog-title {
     margin: 0;
-    font-size: 2.4rem;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
 }
 
 .contact-dialog-close {
@@ -678,8 +685,8 @@ hr {
 }
 
 .contact-dialog-text {
-    margin: 1.2rem 0 2.4rem;
-    font-size: 1.7rem;
-    line-height: 1.5;
+    margin: var(--space-xs) 0 var(--space-m);
+    font-size: var(--step-0);
+    line-height: var(--leading-snug);
     color: var(--color-secondary-text);
 }

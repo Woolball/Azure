@@ -10,6 +10,44 @@
     --font-serif: Libre Baskerville, Georgia, Times, serif;
     --font-mono: JetBrains Mono, Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
 
+    /* Type scale: fluid between 375px and 1280px viewports (Utopia method),
+       body 18→20px, ratio 1.125→1.2. 1rem = 10px (Ghost sets html to 62.5%),
+       so text still follows the reader's browser font size. */
+    --step--2: 1.4rem;                                  /* meta, captions, copyright */
+    --step--1: 1.6rem;                                  /* nav, buttons, labels */
+    --step-0: clamp(1.8rem, 1.72rem + 0.22vw, 2rem);    /* body: 18→20px */
+    --step-1: clamp(2.02rem, 1.87rem + 0.41vw, 2.4rem); /* card titles, leads: 20→24 */
+    --step-2: clamp(2.28rem, 2.03rem + 0.67vw, 2.88rem);/* section titles, h3: 23→29 */
+    --step-3: clamp(2.56rem, 2.19rem + 0.99vw, 3.46rem);/* article h2: 26→35 */
+    --step-4: clamp(2.88rem, 2.36rem + 1.4vw, 4.15rem); /* page titles: 29→41 */
+    --step-5: clamp(3.24rem, 2.53rem + 1.91vw, 4.98rem);/* home hero: 32→50 */
+
+    --leading-tight: 1.2;   /* display and article headings */
+    --leading-snug: 1.4;    /* leads, excerpts */
+    --leading-body: 1.6;    /* running text */
+
+    /* Manrope is a variable font: content leads, chrome stays quiet */
+    --weight-regular: 400;
+    --weight-medium: 500;   /* leads, labels */
+    --weight-semibold: 600; /* nav, buttons, card titles */
+    --weight-bold: 750;     /* headings and display */
+
+    /* Space scale: multiples of the body size, fluid like the type.
+       Pairs (l-xl) grow from the first size on mobile to the second on desktop. */
+    --space-3xs: 0.5rem;                                 /* 5px */
+    --space-2xs: clamp(0.9rem, 0.86rem + 0.11vw, 1rem);  /* 9→10 */
+    --space-xs: clamp(1.4rem, 1.36rem + 0.11vw, 1.5rem); /* 14→15 */
+    --space-s: clamp(1.8rem, 1.72rem + 0.22vw, 2rem);    /* 18→20 */
+    --space-m: clamp(2.7rem, 2.58rem + 0.33vw, 3rem);    /* 27→30 */
+    --space-l: clamp(3.6rem, 3.43rem + 0.44vw, 4rem);    /* 36→40 */
+    --space-xl: clamp(5.4rem, 5.15rem + 0.66vw, 6rem);   /* 54→60 */
+    --space-2xl: clamp(7.2rem, 6.87rem + 0.88vw, 8rem);  /* 72→80 */
+    --space-xs-s: clamp(1.4rem, 1.15rem + 0.66vw, 2rem);
+    --space-m-l: clamp(2.7rem, 2.16rem + 1.44vw, 4rem);
+    --space-l-xl: clamp(3.6rem, 2.61rem + 2.65vw, 6rem);
+    --space-m-xl: clamp(2.7rem, 1.33rem + 3.65vw, 6rem);
+    --space-xl-2xl: clamp(5.4rem, 4.32rem + 2.87vw, 8rem);
+
     /* Colour: black ink at set strengths on the background colour.
        :root.has-light-text below swaps them for white ink. */
     --color-darker-gray: rgba(0, 0, 0, 0.9);
@@ -36,9 +74,9 @@
     --container-width: 1140px;
     --max-article-width: 700px;
     --dialog-width: 460px;
-    --gap: clamp(30px, 2.2rem + 2.4vw, 64px);
-    --head-nav-gap: 32px;
-    --header-spacing: clamp(4.8rem, 4rem + 2.5vw, 8rem);
+    --gap: var(--space-m-xl);              /* page gutter and grid gap */
+    --head-nav-gap: var(--space-m);
+    --header-spacing: var(--space-xl-2xl); /* above and below page content */
 
     /* Interaction */
     --focus-ring: 2px solid var(--ghost-accent-color);

@@ -12,21 +12,19 @@
     margin-right: auto;
 }
 
-/* Article Title: Enhanced typography and spacing */
-/* Default (screens ≥ 768px): use max value from clamp(3.2rem, 5vw, 4.2rem) */
+/* Article Title */
 .gh-article-title {
-    font-size: 4.2rem;
-    font-weight: 800;
-    line-height: 1.2;
+    font-size: var(--step-4);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
     text-align: left;
 }
 
-/* Article Excerpt: Adjusted for clarity */
-/* Default from clamp(1.8rem, 2vw, 2.2rem) */
+/* Article Excerpt */
 .gh-article-excerpt {
-    font-size: 2.2rem;
-    font-weight: 500;
-    line-height: 1.4;
+    font-size: var(--step-1);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
     color: var(--color-secondary-text);
 }
 
@@ -41,11 +39,10 @@
     border-radius: var(--radius);
 }
 
-/* Main Content Styling: Improved readability with refined font size and line-height */
-/* Default from clamp(1.8rem, 2vw, 2rem) */
+/* Main Content */
 .gh-content {
-    font-size: 2rem;
-    line-height: 1.58;
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
     color: var(--color-primary-text);
     margin-left: auto;
     margin-right: auto;
@@ -66,33 +63,43 @@
 .gh-content h6 {
     color: var(--color-primary-text);
     text-rendering: optimizeLegibility;
-    font-weight: 700;
+    font-weight: var(--weight-bold);
 }
 
-/* Heading spacing comes from Ghost's base (.gh-content > [id]): 1.6em above,
-   0.8em to the next element. Restyle it there, with matching specificity. */
-
 .gh-content h1 {
-    font-size: 48px;
+    font-size: var(--step-5);
 }
 
 .gh-content h2 {
-    font-size: 32px;
-    line-height: 1.25;
-    letter-spacing: -0.03em;
+    font-size: var(--step-3);
+    line-height: var(--leading-tight);
 }
 
 .gh-content h3 {
-    font-size: 28px;
+    font-size: var(--step-2);
+    line-height: var(--leading-tight);
+}
+
+/* Heading spacing. Ghost's base sets it with .gh-content > [id] selectors
+   (Ghost gives every heading an id), so these match that specificity to win.
+   After an image or other card, Ghost's own 2em (marked !important) still applies. */
+.gh-content > h2[id]:not(:first-child) {
+    margin-top: var(--space-xl);
+}
+
+.gh-content > :is(h3, h4, h5, h6)[id]:not(:first-child) {
+    margin-top: var(--space-l);
+}
+
+.gh-content > [id] + * {
+    margin-top: var(--space-xs);
 }
 
 /* -------------------------------
    Paragraphs
 ------------------------------- */
 .gh-content p {
-    line-height: 1.58;
-    letter-spacing: -0.03px;
-    margin-top: 3rem;  /* default max value */
+    margin-top: var(--space-m);
     margin-bottom: 0;
 }
 
@@ -100,10 +107,10 @@
    Blockquotes
 ------------------------------- */
 .gh-content blockquote {
-    font-size: 2.8rem;  /* default max from clamp(2.5rem, 2.5vw, 2.8rem) */
+    font-size: var(--step-2);
     color: var(--color-secondary-text);
-    margin-top: 3.5rem;  /* default max from clamp(3rem, 2.5vw, 4.8rem) */
-    padding-left: 30px;
+    margin-top: var(--space-l);
+    padding-left: var(--space-m);
     border-left: 4px solid var(--color-border);
 }
 
@@ -112,8 +119,8 @@
 ------------------------------- */
 .gh-content code {
     background: var(--color-fill-subtle);
-    padding: 3px 5px;
-    font-size: 18px;
+    padding: 0.15em var(--space-3xs);
+    font-size: 0.9em;
     border-radius: var(--radius);
 }
 
@@ -122,8 +129,8 @@
 ------------------------------- */
 .gh-content pre {
     background: var(--color-fill-subtle);
-    padding: 20px;
-    font-size: 16px;
+    padding: var(--space-s);
+    font-size: var(--step--1);
     overflow-x: auto;
 }
 
@@ -161,10 +168,10 @@
 
 /* Style figcaptions for a clean, centered look */
 figcaption {
-    font-size: 1.4rem;
+    font-size: var(--step--2);
     color: var(--color-secondary-text);
     text-align: center;
-    margin-top: 10px;
+    margin-top: var(--space-2xs);
     padding: 0;
 }
 
@@ -174,7 +181,7 @@ figcaption {
     height: auto;
     padding: 0.75em 1.15em;
     font-family: inherit;
-    font-size: 1.6rem;
+    font-size: var(--step--1);
     line-height: 1;
     border-radius: var(--radius-button);
     transition: background-color var(--hover-duration);
@@ -192,66 +199,15 @@ figcaption {
 /* Unordered and Ordered Lists: Consistent spacing and indentation */
 .gh-content ul,
 .gh-content ol {
-    margin-top: 2rem;
+    margin-top: var(--space-s);
     margin-bottom: 0;
-    margin-left: 30px;
-    padding-left: 2rem;
-    line-height: 1.58;
+    margin-left: var(--space-m);
+    padding-left: var(--space-s);
 }
 
 /* Horizontal Rules: Clean, subtle dividers */
 .gh-content hr {
     border: none;
     border-top: 1px solid var(--color-border);
-    margin: clamp(2.8rem, 6vw, 4.2rem) 0;
+    margin: var(--space-m-l) 0;
 }
-
-/* ============================================
-   Polishing and Responsive Tuning
-============================================ */
-
-/* For very small screens (max-width: 480px) */
-@media (max-width: 480px) {
-    /* Adjust Heading Sizes */
-    .gh-content h1 {
-        font-size: clamp(2.8rem, 6vw, 3.5rem);
-    }
-    .gh-content h2 {
-        font-size: clamp(2.2rem, 5vw, 3rem);
-    }
-    .gh-content h3 {
-        font-size: clamp(2rem, 5vw, 2.6rem);
-    }
-    
-    /* Refine Spacing for Compact Screens */
-    .gh-content p,
-    .gh-content ul,
-    .gh-content ol,
-    .gh-content hr {
-        margin-top: clamp(1.8rem, 4vw, 3rem);
-    }
-}
-
-/* ============================================
-   Adaptive Overrides for Screens below 768px
-   (Adaptivity kicks in only when viewport < 768px)
-============================================ */
-@media (max-width: 768px) {
-    .gh-article-title {
-        font-size: clamp(3.2rem, 5vw, 4.2rem);
-    }
-    .gh-article-excerpt {
-        font-size: clamp(1.8rem, 2vw, 2.2rem);
-    }
-    .gh-content {
-        font-size: clamp(1.8rem, 2vw, 2rem);
-    }
-    .gh-content p {
-        margin-top: clamp(2.6rem, 6vw, 3rem);
-    }
-    .gh-content blockquote {
-        font-size: clamp(2.5rem, 2.5vw, 2.8rem);
-        margin-top: clamp(2.8rem, 2.5vw, 3.5rem);
-    }
-}
-
