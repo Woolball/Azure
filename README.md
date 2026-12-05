@@ -4,7 +4,7 @@ A minimal [Ghost](https://ghost.org) theme for professional portfolios: your pro
 
 **Demo: [halabi.me](https://halabi.me)** · Ghost 6 · MIT license
 
-![Azure on halabi.me](docs/screenshot.jpg)
+![Azure on halabi.me](docs/screenshot.png)
 
 ## Install
 
