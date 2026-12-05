@@ -67,7 +67,10 @@
     word-break: break-word;
 }
 
+/* Holds a 4:3 space while loading (Ghost doesn't give the photo's size),
+   then takes the photo's own shape; cropped to 16:9 when stacked */
 .gh-about-image {
+    aspect-ratio: auto 4 / 3;
     width: 100%;
     object-fit: cover;
     border-radius: var(--radius-hero);

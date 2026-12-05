@@ -22,6 +22,7 @@
            Based on https://gomakethings.com/dynamically-changing-the-text-color-based-on-background-color-contrast-with-vanilla-js/ */
         (function () {
             var hex = getComputedStyle(document.documentElement).getPropertyValue('--background-color').trim().slice(1);
+            if (hex.length < 6) hex = hex.replace(/./g, '$&$&'); /* #fff -> #ffffff */
             var r = parseInt(hex.substr(0, 2), 16);
             var g = parseInt(hex.substr(2, 2), 16);
             var b = parseInt(hex.substr(4, 2), 16);
@@ -43,7 +44,7 @@
                     <a class="gh-head-logo" href="{{@site.url}}">
                         {{#if @site.logo}}
                             <span class="gh-head-logo-wrapper">
-                                <img src="{{img_url @site.logo size="xs"}}" alt="">
+                                <img src="{{img_url @site.logo size="xs"}}" width="40" height="40" alt="">
                                 <span class="gh-site-title">{{@site.title}}</span>
                             </span>
                         {{else}}

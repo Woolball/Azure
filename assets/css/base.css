@@ -166,6 +166,11 @@ figcaption {
     margin: 0 auto;
 }
 
+/* Text-only listings (/writing) keep to the reading column, like posts and pages */
+.gh-inner-narrow {
+    max-width: var(--max-article-width);
+}
+
 /* The canvas: a centred grid posts and pages are laid out on.
    A --content-width reading column, wide cards out to the container
    width, full-width cards to the screen edges. */
@@ -236,7 +241,10 @@ figcaption {
     letter-spacing: -0.02em;
 }
 
+/* width/height="40" in the markup reserve a square until the logo loads;
+   then it keeps its own shape */
 .gh-head-logo img {
+    width: auto;
     max-height: 40px;
 }
 

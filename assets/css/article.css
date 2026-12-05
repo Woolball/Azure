@@ -32,7 +32,10 @@
     margin-top: var(--space-m-l);
 }
 
+/* Ghost doesn't give themes the image's size, so hold a 16:9 space
+   while it loads; once loaded it takes its own shape */
 .gh-article-header img {
+    aspect-ratio: auto 16 / 9;
     width: 100%;
     max-width: var(--max-article-width);
     margin-right: auto;
