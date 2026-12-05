@@ -11,6 +11,7 @@
     --color-secondary-text-light: rgba(255, 255, 255, 0.64);
     --color-secondary-text: var(--color-secondary-text-dark);
     --color-border: rgba(0, 0, 0, 0.16);
+    --color-fill-subtle: rgba(0, 0, 0, 0.05);
     --gap: clamp(30px, 2.2rem + 2.4vw, 64px);
     --head-nav-gap: 32px;
     --container-width: 1140px;
@@ -31,6 +32,7 @@
     --color-darker-gray: #fff;
     --color-secondary-text: var(--color-secondary-text-light);
     --color-border: rgba(255, 255, 255, 0.2);
+    --color-fill-subtle: rgba(255, 255, 255, 0.08);
 }
 
 /* ===================================================
@@ -55,7 +57,10 @@ hr {
     background-color: transparent;
 }
 
-img {
+/* Hairline frame for screenshots and thumbnails: content images, feature
+   images and card images. Logos, the hero photo and Ghost card internals
+   (e.g. bookmark thumbnails, already inside a bordered card) stay unframed. */
+:is(.kg-image-card, .kg-gallery-image, .gh-article-image, .portfolio-image, .writing-media) img {
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
 }
@@ -95,7 +100,6 @@ img {
 
 .gh-head-logo img {
     max-height: 40px;
-    border: none;
 }
 
 .gh-head-menu,
@@ -184,7 +188,6 @@ img {
     object-fit: cover;
     border-radius: var(--radius-hero);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    border: none;
 }
 
 .has-image-right .gh-about-image {
@@ -308,17 +311,21 @@ img {
     grid-template-columns: 1fr;
 }
 
+/* Stacked hero: crop the photo to 16:9 so it doesn't fill the first screen */
 @media (max-width: 840px) {
     .has-side-about .gh-about-inner {
         display: flex;
         flex-direction: column-reverse;
         gap: 64px;
     }
+
+    .gh-about-image {
+        aspect-ratio: 16 / 9;
+    }
 }
 
 @media (max-width: 767px) {
     .gh-about-image {
-        aspect-ratio: 16 / 9;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 }
@@ -326,26 +333,16 @@ img {
 /* ===================================================
    Article header (partials/article.hbs)
 =================================================== */
-.gh-article-header {
-    position: relative;
-}
-
 .page-template .gh-article-header {
     margin-top: 0;
 }
 
 /* Small "Projects" / "Writing" label above the title */
 .gh-article-header .gh-article-type {
-    position: absolute;
-    width: 100%;
-    top: -40px;
-    left: 0;
-    margin: 0;
-    padding: 5px 0;
+    margin: 0 0 0.8rem;
     font-size: 1.6rem;
     font-weight: 500;
     color: var(--color-secondary-text);
-    display: inline-block;
 }
 
 /* ===================================================
@@ -477,6 +474,24 @@ img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* Soft grey while images load, and for cards without an image */
+.portfolio-image img,
+.writing-media img,
+.portfolio-image-placeholder,
+.writing-media-placeholder {
+    background-color: var(--color-fill-subtle);
+}
+
+.portfolio-image-placeholder {
+    height: 100%;
+    border-radius: var(--radius);
+}
+
+.writing-media-placeholder {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
 }
 
 .portfolio-content {
