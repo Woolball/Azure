@@ -120,8 +120,30 @@ h6 {
     font-weight: var(--weight-bold);
     line-height: var(--leading-tight);
     color: var(--color-darker-gray);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-tight);
     text-wrap: balance;
+}
+
+/* Jumping to a heading (contents list, shared link) leaves room above it */
+:is(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: var(--space-l);
+}
+
+/* Running text avoids a lone word on its last line */
+p,
+li,
+figcaption,
+blockquote {
+    text-wrap: pretty;
+}
+
+/* Dates line up in lists */
+time {
+    font-variant-numeric: tabular-nums;
+}
+
+::selection {
+    background-color: var(--color-selection);
 }
 
 hr {
@@ -238,7 +260,7 @@ figcaption {
     font-family: var(--gh-font-heading, var(--font-sans));
     font-size: var(--step-1);
     font-weight: var(--weight-semibold);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-tight);
 }
 
 /* width/height="40" in the markup reserve a square until the logo loads;

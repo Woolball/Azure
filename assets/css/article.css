@@ -14,6 +14,7 @@
     font-size: var(--step-4);
     font-weight: var(--weight-bold);
     line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
     text-align: left;
     word-break: break-word;
 }
@@ -46,6 +47,7 @@
    Content
 ------------------------------- */
 .gh-content {
+    position: relative; /* anchors the contents list (theme.css, .gh-toc) */
     margin-top: var(--space-l);
     font-size: var(--step-0);
     line-height: var(--leading-body);
@@ -140,21 +142,19 @@
 }
 
 .gh-content a:not([class]) {
+    text-decoration-color: var(--color-accent-underline);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
 }
 
 .gh-content a:not([class]):hover {
+    text-decoration-color: currentColor;
     text-decoration-thickness: 2px;
 }
 
 .gh-content figcaption a {
     color: var(--color-darker-gray);
     text-decoration: none;
-}
-
-.gh-content ::selection {
-    background-color: var(--color-selection);
 }
 
 /* -------------------------------
@@ -186,6 +186,10 @@
     padding-left: var(--space-m);
 }
 
+.gh-content li::marker {
+    color: var(--color-secondary-text);
+}
+
 .gh-content :is(li + li, li :is(ul, ol)) {
     margin-top: var(--space-2xs);
 }
@@ -199,10 +203,29 @@
 }
 
 /* -------------------------------
-   Horizontal rules
+   Section breaks. In posts and pages: three spaced dots, as in print,
+   rather than a rule that cuts a long page into slabs. Listing pages
+   keep a plain rule between their intro and the list.
 ------------------------------- */
 .gh-content hr {
     margin: var(--space-m-l) 0 0;
+}
+
+.gh-content.gh-canvas > hr {
+    height: auto;
+    margin: var(--space-l) 0 0;
+    overflow: visible;
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--color-secondary-text);
+    text-align: center;
+    border: 0;
+}
+
+.gh-content.gh-canvas > hr::before {
+    content: "···";
+    padding-left: 0.6em; /* balances the trailing letter-spacing */
+    letter-spacing: 0.6em;
 }
 
 /* -------------------------------
@@ -285,4 +308,73 @@
 
 .gh-content .kg-button-card a.kg-btn:active {
     background-color: var(--color-accent-active);
+}
+
+/* -------------------------------
+   "On this page" contents, built by assets/js/main.js on articles with
+   three or more sections. Wide screens only: a quiet list in the left
+   margin that stays in view and marks the section being read. It sits
+   inside .gh-content, so selectors are scoped to beat the content rules.
+------------------------------- */
+.gh-content .gh-toc {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .gh-content > .gh-toc {
+        position: absolute;
+        inset-block: 0;
+        display: block;
+        grid-column: full-start / main-start;
+        justify-self: end;
+        width: min(200px, 100%);
+        margin: 0;
+        padding-right: var(--gap);
+        box-sizing: content-box;
+    }
+
+    .gh-content .gh-toc-inner {
+        position: sticky;
+        top: var(--space-l);
+    }
+
+    .gh-content .gh-toc-title {
+        margin: 0 0 var(--space-2xs);
+        font-size: var(--step--2);
+        font-weight: var(--weight-semibold);
+        line-height: var(--leading-snug);
+        color: var(--color-secondary-text);
+    }
+
+    .gh-content .gh-toc ol {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        border-left: 1px solid var(--color-border);
+    }
+
+    .gh-content .gh-toc li + li {
+        margin-top: 0;
+    }
+
+    .gh-content .gh-toc-link {
+        display: block;
+        padding: var(--space-3xs) 0 var(--space-3xs) var(--space-xs);
+        margin-left: -1px;
+        font-size: var(--step--2);
+        line-height: var(--leading-snug);
+        color: var(--color-secondary-text);
+        text-decoration: none;
+        word-break: normal;
+        border-left: 2px solid transparent;
+    }
+
+    .gh-content .gh-toc-link:hover {
+        color: var(--color-primary-text);
+    }
+
+    .gh-content .gh-toc-link[aria-current="true"] {
+        color: var(--color-primary-text);
+        border-left-color: var(--ghost-accent-color);
+    }
 }

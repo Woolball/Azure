@@ -1,0 +1,68 @@
+/* ===================================================
+   Print and "Save as PDF": the article and its images,
+   in black on white, without navigation or prompts.
+   Imported last so it overrides everything above.
+=================================================== */
+@media print {
+    :root {
+        --background-color: #fff;
+        --color-darker-gray: #000;
+        --color-secondary-text: #444;
+        --color-border: #bbb;
+        font-size: 50%; /* 1rem = 8px: body prints near 10–11pt */
+    }
+
+    .skip-link,
+    .gh-head-menu,
+    .gh-head-actions,
+    .gh-burger,
+    .gh-foot-menu,
+    .gh-toc,
+    .article-cta,
+    .article-next,
+    .contact-dialog,
+    .pswp,
+    .gh-header-buttons {
+        display: none;
+    }
+
+    .gh-head {
+        height: auto;
+        padding-block: 0 var(--space-s);
+    }
+
+    .gh-main,
+    .home-template .gh-main {
+        padding-block: 0;
+    }
+
+    .gh-content a:not([class]) {
+        color: inherit;
+        text-decoration: underline;
+    }
+
+    /* Show where external links in articles go */
+    .gh-content a[href^="http"]:not([class])::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        color: var(--color-secondary-text);
+        word-break: break-all;
+    }
+
+    .gh-content :is(h2, h3, h4) {
+        break-after: avoid;
+    }
+
+    .gh-content :is(figure, blockquote, li, .kg-card) {
+        break-inside: avoid;
+    }
+
+    img {
+        max-height: 90vh;
+        object-fit: contain;
+    }
+
+    .gh-about-image {
+        box-shadow: none;
+    }
+}

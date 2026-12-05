@@ -1,0 +1,15 @@
+{{!< default}}
+{{!-- 404 and other errors: same header and footer, a plain sentence, and the
+     main places to go next. --}}
+<main id="main" class="gh-main gh-outer">
+    <div class="gh-inner gh-inner-narrow error-page">
+        <p class="gh-article-type">Error {{statusCode}}</p>
+        <h1 class="gh-article-title">{{#match statusCode 404}}This page isn't here{{else}}Something went wrong{{/match}}</h1>
+        <p class="gh-article-excerpt">{{#match statusCode 404}}It may have moved, or the link may be mistyped.{{else}}Please try again in a moment.{{/match}} These are good places to continue:</p>
+        <ul class="error-links">
+            <li><a href="{{@site.url}}">Home</a></li>
+            {{#if @custom.portfolio_link}}<li><a href="{{@custom.portfolio_link}}">{{@custom.portfolio_title}}</a></li>{{/if}}
+            {{#if @custom.writings_link}}<li><a href="{{@custom.writings_link}}">{{@custom.writings_title}}</a></li>{{/if}}
+        </ul>
+    </div>
+</main>

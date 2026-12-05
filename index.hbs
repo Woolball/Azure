@@ -1,8 +1,9 @@
 {{!< default}}
 
+<main id="main">
 {{> "hero"}}
 
-<main class="gh-main gh-outer">
+<div class="gh-main gh-outer">
 
     {{#get "pages" filter="tag:hash-portfolio-case" limit="5" order="published_at desc"}}
         {{#if pages}}
@@ -30,6 +31,7 @@
         {{/if}}
     {{/get}}
 
+</div>
 </main>
 
 {{#contentFor "body_class"}} has-side-about{{/contentFor}}

@@ -2,7 +2,7 @@
 
 {{#post}}
     {{#has tag="#portfolio-case"}}
-        {{> "article" eyebrow=@custom.portfolio_title}}
+        {{> "article" eyebrow=@custom.portfolio_title eyebrow_url=@custom.portfolio_link}}
     {{else}}
         {{> "article"}}
     {{/has}}

@@ -1,11 +1,16 @@
-{{!-- A single post or page. `eyebrow` is the small label above the title.
+{{!-- A single post or page.
+     eyebrow / eyebrow_url: the small label above the title and the list it links back to.
      Header, content and comments sit on Ghost's canvas grid: a reading column,
-     with room for wide and full-width image cards. --}}
-<main class="gh-main">
+     with room for wide and full-width image cards. Case studies and posts end with
+     what to read next; case studies also with a short contact prompt. --}}
+<main id="main" class="gh-main">
     <article class="gh-article {{post_class}}">
         <header class="gh-article-header gh-canvas">
             {{#if eyebrow}}
-                <p class="gh-article-type">{{eyebrow}}</p>
+                <p class="gh-article-type">
+                    {{#if eyebrow_url}}<a href="{{eyebrow_url}}">{{eyebrow}}</a>{{else}}{{eyebrow}}{{/if}}
+                    {{#is "post"}}<span aria-hidden="true">·</span> <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM D, YYYY"}}</time>{{/is}}
+                </p>
             {{/if}}
             <h1 class="gh-article-title">{{title}}</h1>
             {{#if custom_excerpt}}
@@ -25,4 +30,42 @@
             </div>
         {{/if}}
     </article>
+
+    {{#has tag="#portfolio-case"}}
+        {{#if @custom.contact_email}}
+            <aside class="article-cta gh-canvas" aria-label="Contact">
+                <div class="article-cta-inner">
+                    <p class="article-cta-text">Working on something similar? I'd be glad to hear about it.</p>
+                    <a href="#contact" class="gh-btn gh-primary-btn">Get in touch</a>
+                </div>
+            </aside>
+        {{/if}}
+        {{#get "pages" filter="tag:hash-portfolio-case+id:-{{id}}" limit="2" order="published_at desc"}}
+            {{#if pages}}
+                <section class="article-next is-wide gh-canvas" aria-labelledby="more-reads">
+                    <div class="article-next-inner">
+                        {{> "section-header" title="More projects" title_id="more-reads" see_all_url=@custom.portfolio_link}}
+                        <div class="portfolio-grid two-col">
+                            {{#foreach pages}}{{> "portfolio-card" title_tag="h3"}}{{/foreach}}
+                        </div>
+                    </div>
+                </section>
+            {{/if}}
+        {{/get}}
+    {{/has}}
+
+    {{#is "post"}}
+        {{#get "posts" filter="id:-{{id}}" limit="2"}}
+            {{#if posts}}
+                <section class="article-next gh-canvas" aria-labelledby="more-reads">
+                    <div class="article-next-inner">
+                        {{> "section-header" title="More writing" title_id="more-reads" see_all_url=@custom.writings_link}}
+                        <div class="writings-grid">
+                            {{#foreach posts}}{{> "writing-card" title_tag="h3"}}{{/foreach}}
+                        </div>
+                    </div>
+                </section>
+            {{/if}}
+        {{/get}}
+    {{/is}}
 </main>

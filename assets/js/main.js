@@ -90,3 +90,98 @@
         });
     });
 })();
+
+/* "On this page" contents for long articles: a list of the article's sections
+   (its h2s, when there are three or more), shown in the margin on wide screens
+   by article.css. The current section is marked as you scroll. */
+(function () {
+    const content = document.querySelector('.gh-article .gh-content');
+    if (!content) return;
+    const headings = Array.from(content.querySelectorAll(':scope > h2[id]'));
+    if (headings.length < 3) return;
+
+    const nav = document.createElement('nav');
+    nav.className = 'gh-toc';
+    nav.setAttribute('aria-label', 'On this page');
+    const inner = document.createElement('div');
+    inner.className = 'gh-toc-inner';
+    const title = document.createElement('p');
+    title.className = 'gh-toc-title';
+    title.textContent = 'On this page';
+    const list = document.createElement('ol');
+
+    const links = headings.map(function (heading) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.className = 'gh-toc-link';
+        link.href = '#' + heading.id;
+        link.textContent = heading.textContent;
+        item.append(link);
+        list.append(item);
+        return link;
+    });
+
+    inner.append(title, list);
+    nav.append(inner);
+    content.append(nav);
+
+    // The current section is the last one whose heading has scrolled past
+    // the top quarter of the screen.
+    let ticking = false;
+    function markCurrent() {
+        ticking = false;
+        const line = window.innerHeight / 4;
+        let current = -1;
+        headings.forEach(function (heading, i) {
+            if (heading.getBoundingClientRect().top <= line) current = i;
+        });
+        links.forEach(function (link, i) {
+            if (i === current) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
+    }
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(markCurrent);
+        }
+    }, { passive: true });
+    markCurrent();
+})();
+
+/* Page transitions: when a project or post card is clicked, its image is the
+   one that moves into the new page's feature image (theme.css names that
+   image "page-image"). This page's own feature image is unnamed first, so
+   only the clicked card's image moves. Runs only when the browser is making
+   a transition, so not with reduced motion or where unsupported. */
+(function () {
+    if (!('onpageswap' in window)) return;
+
+    let named = [];
+    function setName(element, name) {
+        element.style.viewTransitionName = name;
+        named.push(element);
+    }
+
+    window.addEventListener('pageswap', function (event) {
+        // Clear names from an earlier transition (the page may come back from the back/forward cache)
+        named.forEach(function (element) {
+            element.style.viewTransitionName = '';
+        });
+        named = [];
+        if (!event.viewTransition || !event.activation || !event.activation.entry) return;
+
+        const feature = document.querySelector('.gh-article-header.gh-canvas .gh-article-image img');
+        if (feature) setName(feature, 'none');
+
+        const target = new URL(event.activation.entry.url).pathname;
+        const links = document.querySelectorAll('.portfolio-link, .writing-link');
+        for (const link of links) {
+            const image = link.querySelector('img');
+            if (image && new URL(link.href).pathname === target) {
+                setName(image, 'page-image');
+                break;
+            }
+        }
+    });
+})();

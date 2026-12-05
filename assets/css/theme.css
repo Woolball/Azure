@@ -32,6 +32,24 @@
 /* ===================================================
    Header
 =================================================== */
+/* Skip link: first thing a keyboard user reaches, visible only when focused */
+.skip-link {
+    position: absolute;
+    top: var(--space-2xs);
+    left: var(--space-2xs);
+    z-index: 100;
+    padding: var(--space-2xs) var(--space-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-on-accent);
+    background-color: var(--ghost-accent-color);
+    border-radius: var(--radius-button);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
 .gh-head-logo-wrapper {
     display: flex;
     align-items: center;
@@ -86,6 +104,7 @@
     font-size: var(--step-5);
     font-weight: var(--weight-bold);
     line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
 }
 
 .has-serif-font:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-about-primary {
@@ -237,12 +256,63 @@
 /* ===================================================
    Article header (partials/article.hbs)
 =================================================== */
-/* Small "Projects" / "Writing" label above the title */
+/* Small "Projects" / "Writing" label above the title: a link back to that list,
+   with the date on posts */
 .gh-article-header .gh-article-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3xs);
     margin: 0 0 var(--space-2xs);
     font-size: var(--step--1);
     font-weight: var(--weight-medium);
     color: var(--color-secondary-text);
+}
+
+.gh-article-type a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: transparent;
+}
+
+.gh-article-type a:hover {
+    color: var(--color-primary-text);
+    text-decoration-color: currentColor;
+}
+
+/* ===================================================
+   End of a case study or post (partials/article.hbs):
+   a contact prompt, then what to read next
+=================================================== */
+.article-cta {
+    margin-top: var(--space-xl);
+}
+
+.article-cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--color-border);
+}
+
+.article-cta-text {
+    flex: 1 1 20ch;
+    font-size: var(--step-1);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+}
+
+.article-next {
+    margin-top: var(--space-xl-2xl);
+}
+
+/* Project cards get the container width, post rows stay in the reading column */
+.article-next.is-wide > * {
+    grid-column: wide;
 }
 
 /* ===================================================
@@ -466,7 +536,13 @@
     text-decoration-color: currentColor;
 }
 
+.portfolio-link:hover .portfolio-image img,
+.writing-link:hover .writing-media img {
+    border-color: var(--color-border-strong);
+}
+
 .portfolio-excerpt {
+    text-wrap: pretty;
     font-size: var(--step-0);
     line-height: var(--leading-snug);
     color: var(--color-secondary-text);
@@ -556,6 +632,7 @@
 }
 
 .writing-excerpt {
+    text-wrap: pretty;
     font-size: var(--step-0);
     line-height: var(--leading-snug);
     color: var(--color-secondary-text);
@@ -677,6 +754,32 @@
 }
 
 /* ===================================================
+   Error page (error.hbs)
+=================================================== */
+.error-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    padding: 0;
+    margin: var(--space-m) 0 0;
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    list-style: none;
+}
+
+.error-links a {
+    color: var(--ghost-accent-color);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.error-links a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* ===================================================
    Motion: state changes ease in, only for people who
    haven't asked their system to reduce motion
 =================================================== */
@@ -685,6 +788,18 @@
     .gh-content .kg-button-card a.kg-btn,
     .contact-dialog-close {
         transition: background-color var(--duration-fast) var(--ease-out);
+    }
+
+    .portfolio-image img,
+    .writing-media img {
+        transition: border-color var(--duration-fast) var(--ease-out);
+    }
+
+    .gh-article-type a,
+    .gh-toc-link {
+        transition-property: color, text-decoration-color, border-color;
+        transition-duration: var(--duration-fast);
+        transition-timing-function: var(--ease-out);
     }
 
     .gh-head-menu a,
@@ -725,6 +840,34 @@
     .contact-dialog[open],
     .contact-dialog[open]::backdrop {
         animation: fade-in var(--duration-base) var(--ease-out);
+    }
+
+    /* Page transitions (cross-document View Transitions, where supported):
+       pages crossfade, and the image of the project or post card that was
+       clicked moves into place as the new page's feature image. The script
+       in assets/js/main.js names the clicked card's image "page-image". */
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: var(--duration-page);
+        animation-timing-function: var(--ease-out);
+    }
+
+    /* The image keeps its crop while it changes shape */
+    ::view-transition-old(page-image),
+    ::view-transition-new(page-image) {
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .gh-article-header.gh-canvas .gh-article-image img {
+        view-transition-name: page-image;
     }
 }
 

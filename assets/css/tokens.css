@@ -4,6 +4,8 @@
    --gh-font-* and --ghost-accent-color come from Ghost's settings.
 =================================================== */
 :root {
+    color-scheme: light;
+
     /* Type */
     --font-sans: Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
     --font-serif: Libre Baskerville, Georgia, Times, serif;
@@ -24,6 +26,9 @@
     --leading-tight: 1.2;   /* display and article headings */
     --leading-snug: 1.4;    /* leads, excerpts */
     --leading-body: 1.6;    /* running text */
+
+    --tracking-tight: -0.02em;   /* headings, logo */
+    --tracking-display: -0.03em; /* hero and page titles */
 
     /* Manrope is a variable font: content leads, chrome stays quiet */
     --weight-regular: 400;
@@ -53,12 +58,14 @@
     --color-primary-text: var(--color-darker-gray);
     --color-secondary-text: rgba(0, 0, 0, 0.64);
     --color-border: rgba(0, 0, 0, 0.16);
+    --color-border-strong: rgba(0, 0, 0, 0.32); /* hovered frames */
     --color-fill-subtle: rgba(0, 0, 0, 0.05);   /* hover fills, placeholders */
     --color-fill-strong: rgba(0, 0, 0, 0.1);    /* pressed fills */
     --color-on-accent: #fff;                    /* text on accent buttons */
     --color-accent-hover: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
     --color-accent-active: color-mix(in srgb, var(--ghost-accent-color) 75%, #000);
-    --color-selection: lavender;
+    --color-accent-underline: color-mix(in srgb, var(--ghost-accent-color) 45%, transparent);
+    --color-selection: color-mix(in srgb, var(--ghost-accent-color) 20%, transparent);
     --color-backdrop: rgba(0, 0, 0, 0.6);
 
     /* Elevation */
@@ -88,14 +95,17 @@
     --tap-target: 44px;      /* minimum comfortable touch size */
     --duration-fast: 150ms;  /* hovers and presses */
     --duration-base: 200ms;  /* dialog fade */
+    --duration-page: 300ms;  /* page transitions */
     --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Dark background colour chosen in Ghost: white ink */
 :root.has-light-text {
+    color-scheme: dark;
     --color-darker-gray: #fff;
     --color-secondary-text: rgba(255, 255, 255, 0.64);
     --color-border: rgba(255, 255, 255, 0.2);
+    --color-border-strong: rgba(255, 255, 255, 0.4);
     --color-fill-subtle: rgba(255, 255, 255, 0.08);
     --color-fill-strong: rgba(255, 255, 255, 0.16);
 }
