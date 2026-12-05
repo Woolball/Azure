@@ -1,0 +1,771 @@
+/* ===================================================
+   Base: reset, elements, the page and canvas grids,
+   Ghost's header machinery and editor cards.
+   Adapted from @tryghost/shared-theme-assets v1 (MIT),
+   trimmed to what this theme uses. Sizes come from tokens.css;
+   the pixel values left are component geometry (header heights,
+   icon and burger sizes, dropdown offsets).
+=================================================== */
+
+/* -------------------------------
+   Reset
+------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+    margin: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+    list-style: none;
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px, so rem values read as pixels */
+}
+
+html:focus-within {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+    color: var(--color-primary-text);
+    background-color: var(--background-color);
+    text-rendering: optimizespeed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 0;
+}
+
+/* Motion is opt-in (theme.css ends with a no-preference block);
+   this also stills anything Ghost itself animates */
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* -------------------------------
+   Elements
+------------------------------- */
+a {
+    color: var(--color-darker-gray);
+    text-decoration: none;
+}
+
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+}
+
+/* Balanced lines keep a heading from ending on one stranded word */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--gh-font-heading, var(--font-sans));
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    color: var(--color-darker-gray);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+figcaption {
+    margin-top: var(--space-2xs);
+    font-size: var(--step--2);
+    line-height: var(--leading-snug);
+    color: var(--color-secondary-text);
+    text-align: center;
+}
+
+.kg-width-full figcaption {
+    padding: 0 var(--gap);
+}
+
+/* -------------------------------
+   Page layout
+------------------------------- */
+.gh-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.gh-main {
+    flex-grow: 1;
+    padding-top: var(--header-spacing);
+    padding-bottom: var(--header-spacing);
+}
+
+.gh-outer {
+    padding-right: var(--gap);
+    padding-left: var(--gap);
+}
+
+.gh-inner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+/* The canvas: a centred grid posts and pages are laid out on.
+   A --content-width reading column, wide cards out to the container
+   width, full-width cards to the screen edges. */
+.gh-canvas,
+.kg-width-full.kg-content-wide {
+    --main: min(var(--content-width), 100% - var(--gap) * 2);
+    --wide: minmax(0, calc((var(--container-width) - var(--content-width)) / 2));
+    --full: minmax(var(--gap), 1fr);
+
+    display: grid;
+    grid-template-columns:
+        [full-start] var(--full)
+        [wide-start] var(--wide)
+        [main-start] var(--main) [main-end]
+        var(--wide) [wide-end]
+        var(--full) [full-end];
+}
+
+.gh-canvas > * {
+    grid-column: main;
+}
+
+.kg-width-wide,
+.kg-content-wide > div {
+    grid-column: wide;
+}
+
+.kg-width-full {
+    grid-column: full;
+}
+
+.kg-width-full img {
+    width: 100%;
+}
+
+/* -------------------------------
+   Header: logo, menu and (when members are on) sign-in buttons,
+   in the three layouts the navigation_layout setting offers
+------------------------------- */
+.gh-head {
+    height: 100px;
+    font-size: var(--step--1);
+}
+
+.gh-head-inner {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-auto-flow: row dense;
+    column-gap: var(--head-nav-gap);
+    align-items: center;
+    height: 100%;
+}
+
+.gh-head-brand {
+    line-height: 1;
+}
+
+.gh-head-brand-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.gh-head-logo {
+    position: relative;
+    font-family: var(--gh-font-heading, var(--font-sans));
+    font-size: var(--step-1);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+}
+
+.gh-head-logo img {
+    max-height: 40px;
+}
+
+.gh-head-menu {
+    display: flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+    font-weight: var(--weight-semibold);
+}
+
+.gh-head .nav {
+    display: inline-flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
+    list-style: none;
+}
+
+/* The "•••" button Ghost's dropdown script adds when the menu doesn't fit */
+.gh-head .nav-more-toggle {
+    position: relative;
+    margin: 0 -6px;
+    font-size: inherit;
+    text-transform: inherit;
+}
+
+.gh-head .nav-more-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+
+.gh-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+}
+
+.gh-head-actions {
+    display: flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.gh-head-members {
+    display: flex;
+    gap: var(--space-s);
+    align-items: center;
+    white-space: nowrap;
+}
+
+.gh-head-link {
+    font-weight: var(--weight-semibold);
+}
+
+.gh-head-btn.gh-btn {
+    font-size: inherit;
+}
+
+.gh-head-btn:not(.gh-btn) {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ghost-accent-color);
+}
+
+.gh-head-btn svg {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+/* Members are off, so the header has no buttons: drop their empty grid
+   column and its gap, which gives the menu room for every link at 768px */
+.gh-head-actions:not(:has(.gh-head-members)) {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .gh-head-members {
+        flex-direction: column-reverse;
+        gap: var(--space-xs);
+        width: 100%;
+    }
+}
+
+/* Ghost's dropdown script reveals the menu once it has measured it */
+@media (min-width: 768px) {
+    body:not(.is-dropdown-loaded) .gh-head-menu .nav > li {
+        opacity: 0;
+    }
+}
+
+/* Logo on the left */
+.is-head-left-logo .gh-head-inner {
+    grid-template-columns: auto 1fr auto;
+}
+
+.is-head-left-logo .gh-head-inner:not(:has(.gh-head-members)) {
+    grid-template-columns: auto 1fr;
+}
+
+@media (min-width: 992px) {
+    .is-head-left-logo .gh-head-menu {
+        margin-right: var(--space-xl);
+        margin-left: var(--space-xs);
+    }
+}
+
+/* Logo in the middle */
+.is-head-middle-logo .gh-head-inner {
+    grid-template-columns: 1fr auto 1fr;
+}
+
+.is-head-middle-logo .gh-head-brand {
+    grid-column-start: 2;
+}
+
+@media (min-width: 992px) {
+    .is-head-middle-logo .gh-head-menu {
+        margin-right: var(--space-xl);
+    }
+}
+
+/* Stacked: logo above a centred menu */
+.is-head-stacked .gh-head {
+    position: relative;
+    height: auto;
+}
+
+.is-head-stacked .gh-head-inner {
+    grid-template-columns: 1fr auto 1fr;
+}
+
+.is-head-stacked .gh-head-brand {
+    display: flex;
+    grid-row-start: 1;
+    grid-column-start: 2;
+    min-height: 80px;
+}
+
+@media (max-width: 767px) {
+    .is-head-stacked .gh-head-brand {
+        min-height: unset;
+    }
+}
+
+@media (min-width: 992px) {
+    .is-head-stacked .gh-head-inner {
+        padding: 0;
+    }
+
+    .is-head-stacked .gh-head-brand {
+        align-items: center;
+        height: 80px;
+    }
+
+    .is-head-stacked .gh-head-menu {
+        grid-row-start: 2;
+        grid-column: 1 / 4;
+        justify-content: center;
+        height: 56px;
+        margin: 0 48px;
+    }
+
+    .is-head-stacked .gh-head-menu::before,
+    .is-head-stacked .gh-head-menu::after {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        content: "";
+        background-color: var(--color-border);
+    }
+
+    .is-head-stacked .gh-head-menu::after {
+        top: 136px;
+    }
+
+    .is-head-stacked .gh-head-actions {
+        grid-row-start: 1;
+        grid-column: 1 / 4;
+        justify-content: space-between;
+    }
+}
+
+/* Dropdown for the links that don't fit */
+.gh-dropdown {
+    position: absolute;
+    top: 100%;
+    right: -16px;
+    z-index: 90;
+    width: 200px;
+    padding: var(--space-2xs) 0;
+    margin-top: var(--space-s);
+    text-align: left;
+    visibility: hidden;
+    background-color: var(--background-color);
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow-high);
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.is-head-middle-logo .gh-dropdown {
+    right: auto;
+    left: -24px;
+}
+
+.is-dropdown-open .gh-dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gh-dropdown li a {
+    display: block;
+    padding: var(--space-3xs) var(--space-s);
+}
+
+/* -------------------------------
+   Mobile menu: the burger opens a full-screen menu
+------------------------------- */
+/* A 44px touch target with two 24px lines that cross when open */
+.gh-burger {
+    position: relative;
+    display: none;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    padding: 0;
+    margin-right: -10px;
+    appearance: none;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+}
+
+.gh-burger::before,
+.gh-burger::after {
+    position: absolute;
+    left: 10px;
+    width: 24px;
+    height: 1px;
+    content: "";
+    background-color: var(--color-darker-gray);
+}
+
+.gh-burger::before {
+    top: 18px;
+}
+
+.gh-burger::after {
+    bottom: 18px;
+}
+
+.is-head-open .gh-burger::before {
+    top: 22px;
+    transform: rotate(45deg);
+}
+
+.is-head-open .gh-burger::after {
+    bottom: 21px;
+    transform: rotate(-45deg);
+}
+
+@media (max-width: 767px) {
+    #gh-head {
+        height: 64px;
+    }
+
+    #gh-head .gh-head-inner {
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+
+    #gh-head .gh-head-brand {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        grid-column-start: 1;
+        align-items: center;
+        height: 64px;
+    }
+
+    .gh-burger {
+        display: block;
+    }
+
+    #gh-head .gh-head-menu,
+    #gh-head .gh-head-actions {
+        position: fixed;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    #gh-head .nav {
+        gap: var(--space-s);
+        align-items: center;
+        line-height: var(--leading-snug);
+    }
+
+    #gh-head .nav a {
+        font-size: var(--step-3);
+        font-weight: var(--weight-semibold);
+        text-transform: none;
+    }
+
+    #gh-head .nav li {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    #gh-head .gh-head-actions {
+        text-align: center;
+    }
+
+    #gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    #gh-head .gh-head-btn {
+        width: 100%;
+        font-size: var(--step-0);
+        text-transform: none;
+    }
+
+    #gh-head .gh-head-btn:not(.gh-btn) {
+        font-size: var(--step-1);
+    }
+
+    .is-head-open #gh-head {
+        position: fixed;
+        inset: 0;
+        z-index: 3999999;
+        height: 100%;
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+        background-color: var(--background-color);
+    }
+
+    .is-head-open #gh-head .gh-head-menu,
+    .is-head-open #gh-head .gh-head-actions {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .is-head-open #gh-head .nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .is-head-open #gh-head .nav li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .is-head-open #gh-head .gh-head-actions {
+        position: sticky;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: inline-flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        align-items: center;
+        padding: var(--gap) 0 calc(var(--gap) + var(--space-2xs));
+        background-color: var(--background-color);
+    }
+
+    .is-head-open #gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Without JavaScript the dropdown script never reveals the desktop menu
+   and the burger does nothing, so show the menu as a plain row of links */
+@media (scripting: none) {
+    body:not(.is-dropdown-loaded) .gh-head-menu .nav > li {
+        opacity: 1;
+    }
+}
+
+@media (scripting: none) and (max-width: 767px) {
+    #gh-head {
+        height: auto;
+    }
+
+    #gh-head .gh-head-inner {
+        gap: 0;
+    }
+
+    .gh-burger {
+        display: none;
+    }
+
+    #gh-head .gh-head-menu {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    #gh-head .nav {
+        flex-wrap: wrap;
+        gap: var(--space-2xs) var(--space-m);
+        padding-bottom: var(--space-s);
+    }
+
+    #gh-head .nav li {
+        opacity: 1;
+        transform: none;
+    }
+
+    #gh-head .nav a {
+        font-size: var(--step--1);
+    }
+}
+
+/* -------------------------------
+   Editor cards: spacing around them and small fixes to Ghost's
+   own card styles (which Ghost loads after the theme)
+------------------------------- */
+/* Extra room around cards, except straight after a heading */
+.gh-content :not(.kg-card):not(table):not([id]) + :is(.kg-card, table) {
+    margin-top: 2em;
+}
+
+.gh-content :is(.kg-card, table) + :not(.kg-card):not(table):not([id]) {
+    margin-top: 2em;
+}
+
+.gh-content > .kg-width-full + .kg-width-full:not(.kg-width-full.kg-card-hascaption + .kg-width-full) {
+    margin-top: 0;
+}
+
+.kg-image {
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.kg-embed-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Images open in the lightbox */
+.kg-image[width][height],
+.kg-gallery-image {
+    cursor: pointer;
+}
+
+.kg-card.kg-toggle-card .kg-toggle-heading-text {
+    font-size: var(--step-1);
+    font-weight: var(--weight-bold);
+}
+
+.gh-content .kg-callout-card .kg-callout-text,
+.gh-content .kg-toggle-card .kg-toggle-content > :is(ol, ul, p) {
+    font-size: 0.95em;
+}
+
+.kg-callout-card.kg-card {
+    border-radius: var(--radius);
+}
+
+.kg-callout-card-accent a {
+    text-decoration: underline;
+}
+
+blockquote.kg-blockquote-alt {
+    font-style: normal;
+    font-weight: var(--weight-regular);
+    color: var(--color-secondary-text);
+}
+
+/* Bookmark, file, audio and product cards sit on the page background */
+.kg-bookmark-card a.kg-bookmark-container,
+.kg-bookmark-card a.kg-bookmark-container:hover,
+.kg-file-card-container,
+.kg-file-card-container:hover,
+.kg-audio-card,
+.kg-product-card-container {
+    background: var(--background-color) !important;
+    color: var(--color-darker-gray) !important;
+}
+
+.kg-bookmark-card .kg-bookmark-container {
+    border-radius: var(--radius) !important;
+}
+
+.kg-bookmark-card .kg-bookmark-content {
+    padding: 1.15em;
+}
+
+.kg-bookmark-card .kg-bookmark-title {
+    font-size: 0.9em;
+}
+
+.kg-bookmark-card .kg-bookmark-description {
+    max-height: none;
+    margin-top: 0.3em;
+    font-size: 0.8em;
+}
+
+.kg-bookmark-card .kg-bookmark-metadata {
+    font-size: 0.8em;
+}
+
+.kg-bookmark-card .kg-bookmark-thumbnail img {
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.has-light-text .kg-audio-card button {
+    color: var(--color-darker-gray);
+}
+
+.has-light-text .kg-audio-card .kg-audio-volume-slider {
+    color: var(--color-border);
+}

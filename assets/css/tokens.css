@@ -1,8 +1,7 @@
 /* ===================================================
    Design tokens: the one place for the theme's design values.
    Components use these roles, never raw colours, shadows or radii.
-   Names Ghost's base CSS also reads (--color-darker-gray, --gap,
-   --container-width, --font-*…) are kept so its styles follow along.
+   --gh-font-* and --ghost-accent-color come from Ghost's settings.
 =================================================== */
 :root {
     /* Type */
@@ -56,6 +55,7 @@
     --color-border: rgba(0, 0, 0, 0.16);
     --color-fill-subtle: rgba(0, 0, 0, 0.05);   /* hover fills, placeholders */
     --color-fill-strong: rgba(0, 0, 0, 0.1);    /* pressed fills */
+    --color-on-accent: #fff;                    /* text on accent buttons */
     --color-accent-hover: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
     --color-accent-active: color-mix(in srgb, var(--ghost-accent-color) 75%, #000);
     --color-selection: lavender;
@@ -98,7 +98,6 @@
     --color-border: rgba(255, 255, 255, 0.2);
     --color-fill-subtle: rgba(255, 255, 255, 0.08);
     --color-fill-strong: rgba(255, 255, 255, 0.16);
-    --color-lighter-gray: rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 1032px) {

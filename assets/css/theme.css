@@ -1,29 +1,9 @@
 /* ===================================================
    Base
 =================================================== */
-body {
-    background-color: var(--background-color);
-}
-
-.gh-main,
-.page-template .gh-main {
-    padding-top: var(--header-spacing);
-    padding-bottom: var(--header-spacing);
-}
-
 .home-template .gh-main {
     padding-top: var(--space-xs-s);
     padding-bottom: var(--space-xs-s);
-}
-
-/* Balanced lines keep a heading from ending on one stranded word */
-h1, h2, h3, h4, h5, h6 {
-    font-weight: var(--weight-bold);
-    text-wrap: balance;
-}
-
-hr {
-    background-color: transparent;
 }
 
 /* Hairline frame for screenshots and thumbnails: content images, feature
@@ -58,35 +38,9 @@ hr {
     gap: var(--space-2xs);
 }
 
-.gh-head {
-    font-size: var(--step--1);
-    background-color: transparent;
-}
-
-.gh-head-logo {
-    font-weight: var(--weight-semibold);
-}
-
-.gh-head-logo img {
-    max-height: 40px;
-}
-
-.gh-head-menu,
-.gh-head-link {
-    font-weight: var(--weight-semibold);
-}
-
-.is-head-stacked .gh-head-menu::before,
-.is-head-stacked .gh-head-menu::after {
-    background-color: var(--color-border);
-}
-
-.gh-head-menu a {
-    color: inherit;
-}
-
 /* Menu links: hover shows a thin underline, "you are here" a thicker one */
 .gh-head-menu a {
+    color: inherit;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.4em;
@@ -94,101 +48,12 @@ hr {
 }
 
 .gh-head-menu a:hover {
-    opacity: 1;
     text-decoration-color: currentColor;
 }
 
 .gh-head-menu .nav-current a {
     text-decoration-thickness: 2px;
     text-decoration-color: currentColor;
-}
-
-/* Without JavaScript: Ghost hides the desktop menu until its dropdown script
-   runs, and the mobile menu needs the burger. Show the menu either way. */
-@media (scripting: none) {
-    body:not(.is-dropdown-loaded) .gh-head-menu .nav > li {
-        opacity: 1;
-    }
-}
-
-@media (scripting: none) and (max-width: 767px) {
-    #gh-head {
-        height: auto;
-    }
-
-    #gh-head .gh-head-inner {
-        gap: 0;
-    }
-
-    .gh-burger {
-        display: none;
-    }
-
-    #gh-head .gh-head-menu {
-        position: static;
-        visibility: visible;
-        opacity: 1;
-    }
-
-    #gh-head .nav {
-        flex-wrap: wrap;
-        gap: var(--space-2xs) var(--space-m);
-        padding-bottom: var(--space-s);
-    }
-
-    #gh-head .nav li {
-        opacity: 1;
-        transform: none;
-    }
-
-    #gh-head .nav a {
-        font-size: var(--step--1);
-    }
-}
-
-/* Members are off, so the header has no buttons: drop their empty grid
-   column and its gap, which gives the menu room for every link at 768px */
-.is-head-left-logo .gh-head-inner:not(:has(.gh-head-members)) {
-    grid-template-columns: auto 1fr;
-}
-
-.gh-head-actions:not(:has(.gh-head-members)) {
-    display: none;
-}
-
-/* Burger: a 44px touch target. Ghost draws it at 30px, so the lines move
-   7px in and the negative margin keeps them on the same right edge. */
-.gh-burger {
-    width: var(--tap-target);
-    height: var(--tap-target);
-    margin-right: -10px;
-}
-
-.gh-burger::before,
-.gh-burger::after {
-    left: 10px;
-}
-
-.gh-burger::before {
-    top: 18px;
-}
-
-.gh-burger::after {
-    bottom: 18px;
-}
-
-.is-head-open .gh-burger::before {
-    top: 22px;
-}
-
-.is-head-open .gh-burger::after {
-    bottom: 21px;
-}
-
-@media (max-width: 991px) {
-    .is-head-open:not(.is-head-brand):not(.is-head-dark):not(.is-head-transparent) :is(#gh-head, #gh-head .gh-head-actions) {
-        background-color: var(--background-color);
-    }
 }
 
 /* ===================================================
@@ -262,8 +127,24 @@ hr {
 }
 
 .gh-btn {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75em 1.15em;
+    font-size: var(--step--1);
     font-weight: var(--weight-semibold);
+    line-height: 1;
+    color: var(--color-on-accent);
+    letter-spacing: inherit;
+    cursor: pointer;
+    background-color: var(--color-darker-gray);
+    border: 0;
     border-radius: var(--radius-button);
+}
+
+.gh-primary-btn {
+    background-color: var(--ghost-accent-color);
 }
 
 .gh-header-buttons .gh-secondary-btn {
@@ -274,7 +155,6 @@ hr {
 
 /* Hover darkens the primary and fills the secondary; pressing goes one step further */
 .gh-primary-btn:hover {
-    opacity: 1;
     background-color: var(--color-accent-hover);
 }
 
@@ -283,7 +163,6 @@ hr {
 }
 
 .gh-header-buttons .gh-secondary-btn:hover {
-    opacity: 1;
     background-color: var(--color-fill-subtle);
 }
 
@@ -355,10 +234,6 @@ hr {
 /* ===================================================
    Article header (partials/article.hbs)
 =================================================== */
-.page-template .gh-article-header {
-    margin-top: 0;
-}
-
 /* Small "Projects" / "Writing" label above the title */
 .gh-article-header .gh-article-type {
     margin: 0 0 var(--space-2xs);
@@ -392,7 +267,7 @@ hr {
 .gh-foot {
     padding-top: var(--space-m-l);
     padding-bottom: var(--space-m-l);
-    white-space: wrap;
+    color: var(--color-secondary-text);
 }
 
 .gh-foot-inner {
@@ -411,20 +286,54 @@ hr {
     font-weight: var(--weight-semibold);
 }
 
+.gh-foot-menu .nav {
+    display: inline-flex;
+    flex-wrap: wrap;
+    row-gap: var(--space-3xs);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.gh-foot-menu .nav li {
+    display: flex;
+    align-items: center;
+}
+
+.gh-foot-menu .nav li + li::before {
+    padding: 0 var(--space-xs);
+    font-size: 0.6em;
+    line-height: 0;
+    content: "•";
+}
+
+.gh-foot a {
+    color: var(--color-secondary-text);
+}
+
+.gh-foot a:hover {
+    color: var(--color-darker-gray);
+}
+
 .gh-copyright {
     font-size: var(--step--2);
 }
 
-/* Keep the footer links in a row on mobile (Ghost's base styles stack them),
-   spaced by a gap rather than dots, so a wrapped line never starts with a dot. */
+/* On mobile the links are spaced by a gap rather than dots,
+   so a wrapped line never starts with a dot */
 @media (max-width: 767px) {
+    .gh-foot-inner {
+        text-align: center;
+    }
+
     .gh-foot-menu .nav {
-        flex-direction: row;
         column-gap: var(--space-m);
     }
 
-    .gh-foot-menu .nav li + li {
-        margin-top: 0;
+    .gh-foot-menu .nav li + li::before {
+        display: none;
     }
 }
 
@@ -443,10 +352,6 @@ hr {
 .section-title {
     margin: 0;
     font-size: var(--step-2);
-}
-
-.see-all-link:hover {
-    opacity: 1;
 }
 
 .see-all-link {
@@ -532,8 +437,8 @@ hr {
     color: var(--color-darker-gray);
 }
 
-/* Cards are one link each. Hover underlines the title instead of fading the
-   whole card (Ghost's default); keyboard focus outlines the whole card. */
+/* Cards are one link each. Hover underlines the title; keyboard focus
+   outlines the whole card. */
 .portfolio-link {
     display: block;
 }
@@ -541,11 +446,6 @@ hr {
 .portfolio-link,
 .writing-link {
     border-radius: var(--radius);
-}
-
-.portfolio-link:hover,
-.writing-link:hover {
-    opacity: 1;
 }
 
 .portfolio-title,
@@ -793,6 +693,30 @@ hr {
         transition-property: color, text-decoration-color, text-decoration-thickness;
         transition-duration: var(--duration-fast);
         transition-timing-function: var(--ease-out);
+    }
+
+    /* Ghost's header: burger lines cross, the menu dropdown and the
+       mobile menu's links slide in */
+    .gh-burger::before,
+    .gh-burger::after {
+        transition: all 0.2s cubic-bezier(0.04, 0.04, 0.12, 0.96) 0.1008s;
+    }
+
+    .gh-dropdown {
+        transition: opacity 0.3s, transform 0.2s;
+    }
+
+    .is-head-open #gh-head .nav li {
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .is-head-open #gh-head :is(.gh-head-btn, .gh-head-link) {
+        transition: transform 0.4s, opacity 0.4s;
+        transition-delay: 0.2s;
+    }
+
+    .is-head-open #gh-head .gh-head-link {
+        transition-delay: 0.4s;
     }
 
     .contact-dialog[open],

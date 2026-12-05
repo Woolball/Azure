@@ -1,55 +1,71 @@
 /* ============================================
-   Article Styling Overrides
-   Purpose: Enhance post and page readability with legible typography and spacing.
+   Posts and pages: header and editor content
+   (partials/article.hbs, partials/listing-intro.hbs)
 ============================================ */
 
-/* Posts and pages are laid out on Ghost's canvas grid (partials/article.hbs):
-   a --content-width reading column, wide cards to the container width,
-   full-width cards to the screen edges. The feature image stays in the column. */
-.gh-article .gh-article-image {
-    grid-column: main;
-}
+/* Posts and pages are laid out on the canvas grid (base.css): header and
+   content in the --content-width reading column, wide and full-width
+   cards beyond it. */
 
-/* Article Title */
+/* -------------------------------
+   Header
+------------------------------- */
 .gh-article-title {
     font-size: var(--step-4);
     font-weight: var(--weight-bold);
     line-height: var(--leading-tight);
     text-align: left;
+    word-break: break-word;
 }
 
-/* Article Excerpt */
 .gh-article-excerpt {
+    margin-top: var(--space-s);
     font-size: var(--step-1);
     font-weight: var(--weight-medium);
     line-height: var(--leading-snug);
     color: var(--color-secondary-text);
 }
 
-/* Responsive Cover Image: Ensure images stay within content bounds */
-.gh-article-header img {
-    max-width: var(--max-article-width);
-    width: 100%;
-    height: auto;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: var(--radius);
+/* The feature image keeps to the reading width, also on listing pages
+   (which have no canvas) */
+.gh-article-image {
+    margin-top: var(--space-m-l);
 }
 
-/* Main Content */
+.gh-article-header img {
+    width: 100%;
+    max-width: var(--max-article-width);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* -------------------------------
+   Content
+------------------------------- */
 .gh-content {
+    margin-top: var(--space-l);
     font-size: var(--step-0);
     line-height: var(--leading-body);
     color: var(--color-primary-text);
+    word-break: break-word;
 }
 
-/* ============================================
-   Typography Overrides for Article Content
-============================================ */
+/* Vertical rhythm. On the canvas grid margins add up rather than overlap,
+   so blocks only space themselves from what comes before, and the first
+   one not at all. */
+.gh-content > :first-child {
+    margin-top: 0;
+}
+
+.gh-content > * + * {
+    margin-top: 1.6em;
+    margin-bottom: 0;
+}
 
 /* -------------------------------
-   Headings
+   Headings. Ghost gives every heading an id, so [id] means a heading.
+   After an image or other card the 2em below applies (it is marked
+   !important to beat the card spacing in base.css).
 ------------------------------- */
 .gh-content h1,
 .gh-content h2,
@@ -57,9 +73,7 @@
 .gh-content h4,
 .gh-content h5,
 .gh-content h6 {
-    color: var(--color-primary-text);
     text-rendering: optimizeLegibility;
-    font-weight: var(--weight-bold);
 }
 
 .gh-content h1 {
@@ -76,21 +90,28 @@
     line-height: var(--leading-tight);
 }
 
-/* On the canvas grid margins add up rather than overlap, so blocks only
-   space themselves from what comes before, and the first one not at all */
-.gh-content > :first-child {
-    margin-top: 0;
+.gh-content h4 {
+    font-size: var(--step-1);
 }
 
-/* Heading spacing. Ghost's base sets it with .gh-content > [id] selectors
-   (Ghost gives every heading an id), so these match that specificity to win.
-   After an image or other card, Ghost's own 2em (marked !important) still applies. */
+.gh-content :is(h5, h6) {
+    font-size: var(--step-0);
+}
+
+.gh-content > [id] {
+    margin: 0;
+}
+
+.gh-content > [id]:not(:first-child) {
+    margin-top: var(--space-l);
+}
+
 .gh-content > h2[id]:not(:first-child) {
     margin-top: var(--space-xl);
 }
 
-.gh-content > :is(h3, h4, h5, h6)[id]:not(:first-child) {
-    margin-top: var(--space-l);
+.gh-content > .kg-card + [id] {
+    margin-top: 2em !important;
 }
 
 .gh-content > [id] + * {
@@ -103,6 +124,34 @@
 .gh-content p {
     margin-top: var(--space-m);
     margin-bottom: 0;
+}
+
+/* -------------------------------
+   Links: accent, with a thin underline that thickens on hover
+   (cards' links have classes and keep their own look)
+------------------------------- */
+.gh-content a {
+    color: var(--ghost-accent-color);
+    text-decoration: underline;
+    word-break: break-word;
+}
+
+.gh-content a:not([class]) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.gh-content a:not([class]):hover {
+    text-decoration-thickness: 2px;
+}
+
+.gh-content figcaption a {
+    color: var(--color-darker-gray);
+    text-decoration: none;
+}
+
+.gh-content ::selection {
+    background-color: var(--color-selection);
 }
 
 /* -------------------------------
@@ -123,66 +172,100 @@
 }
 
 /* -------------------------------
-   Inline Code
+   Lists: markers sit at the text edge, items indented just enough to clear them
 ------------------------------- */
-.gh-content code {
-    background: var(--color-fill-subtle);
-    padding: 0.15em var(--space-3xs);
-    font-size: 0.9em;
-    border-radius: var(--radius);
+.gh-content ul,
+.gh-content ol,
+.gh-content dl {
+    margin-top: var(--space-s);
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-left: var(--space-m);
+}
+
+.gh-content :is(li + li, li :is(ul, ol)) {
+    margin-top: var(--space-2xs);
+}
+
+.gh-content ol ol li {
+    list-style-type: lower-alpha;
+}
+
+.gh-content ol ol ol li {
+    list-style-type: lower-roman;
 }
 
 /* -------------------------------
-   Preformatted Text
+   Horizontal rules
 ------------------------------- */
-.gh-content pre {
+.gh-content hr {
+    margin: var(--space-m-l) 0 0;
+}
+
+/* -------------------------------
+   Code
+------------------------------- */
+.gh-content code {
+    padding: 0.15em var(--space-3xs);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
     background: var(--color-fill-subtle);
+    border-radius: var(--radius);
+}
+
+.gh-content :not(pre) > code {
+    color: var(--ghost-accent-color);
+}
+
+.gh-content pre {
     padding: var(--space-s);
-    font-size: var(--step--1);
     overflow-x: auto;
+    hyphens: none;
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+    white-space: pre;
+    background: var(--color-fill-subtle);
+    -webkit-overflow-scrolling: touch;
 }
 
-/* ============================================
-   Additional Typography Enhancements
-============================================ */
-
-/* Custom Text Selection: Enhances user experience when selecting text */
-.gh-content ::selection {
-    background-color: var(--color-selection);
+/* -------------------------------
+   Tables: scroll sideways when too wide
+------------------------------- */
+.gh-content table:not(.gist table) {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: var(--step--1);
+    white-space: nowrap;
+    vertical-align: top;
+    border-collapse: collapse;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* Text links: a thin underline that thickens on hover (cards' links have classes) */
-.gh-content a:not([class]) {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
+.gh-content table:not(.gist table) th {
+    font-size: var(--step--2);
+    font-weight: var(--weight-bold);
+    text-align: left;
+    text-transform: uppercase;
 }
 
-.gh-content a:not([class]):hover {
-    opacity: 1;
-    text-decoration-thickness: 2px;
+.gh-content table:not(.gist table) :is(th, td) {
+    padding: var(--space-3xs) var(--space-2xs);
+    border: 1px solid var(--color-border);
 }
 
-/* ============================================
-   Media & Figure Enhancements
-============================================ */
-
-/* Ensure figures have no extra margin or padding */
+/* -------------------------------
+   Figures
+------------------------------- */
 .gh-content figure {
     margin: 0;
     padding: 0;
 }
 
-/* Style figcaptions for a clean, centered look */
-figcaption {
-    font-size: var(--step--2);
-    color: var(--color-secondary-text);
-    text-align: center;
-    margin-top: var(--space-2xs);
-    padding: 0;
-}
-
 /* Ghost's button card looks like the theme's .gh-btn. Ghost loads its card
-   CSS after this file, so the selector out-specifies .kg-button-card a.kg-btn */
+   CSS after this file, so the selector out-specifies .kg-button-card a.kg-btn
+   (and its hover fade) */
 .gh-content .kg-button-card a.kg-btn {
     height: auto;
     padding: 0.75em 1.15em;
@@ -199,24 +282,4 @@ figcaption {
 
 .gh-content .kg-button-card a.kg-btn:active {
     background-color: var(--color-accent-active);
-}
-
-/* ============================================
-   List and Horizontal Rule Styling
-============================================ */
-
-/* Lists: markers sit at the text edge, items indented just enough to clear them */
-.gh-content ul,
-.gh-content ol {
-    margin-top: var(--space-s);
-    margin-bottom: 0;
-    margin-left: 0;
-    padding-left: var(--space-m);
-}
-
-/* Horizontal Rules: Clean, subtle dividers */
-.gh-content hr {
-    border: none;
-    border-top: 1px solid var(--color-border);
-    margin: var(--space-m-l) 0 0;
 }
