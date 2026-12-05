@@ -85,11 +85,22 @@ hr {
     color: inherit;
 }
 
-/* "You are here" in the main menu */
-.gh-head-menu .nav-current a {
+/* Menu links: hover shows a thin underline, "you are here" a thicker one */
+.gh-head-menu a {
     text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.4em;
+    text-decoration-color: transparent;
+}
+
+.gh-head-menu a:hover {
+    opacity: 1;
+    text-decoration-color: currentColor;
+}
+
+.gh-head-menu .nav-current a {
+    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
 }
 
 /* Without JavaScript: Ghost hides the desktop menu until its dropdown script
@@ -222,19 +233,23 @@ hr {
     border: 1px solid var(--color-primary-text);
 }
 
-/* Visible hover: primary darkens, secondary gets a light fill */
-.gh-btn {
-    transition: background-color var(--hover-duration);
-}
-
+/* Hover darkens the primary and fills the secondary; pressing goes one step further */
 .gh-primary-btn:hover {
     opacity: 1;
     background-color: var(--color-accent-hover);
 }
 
+.gh-primary-btn:active {
+    background-color: var(--color-accent-active);
+}
+
 .gh-header-buttons .gh-secondary-btn:hover {
     opacity: 1;
-    background-color: var(--color-lighter-gray);
+    background-color: var(--color-fill-subtle);
+}
+
+.gh-header-buttons .gh-secondary-btn:active {
+    background-color: var(--color-fill-strong);
 }
 
 .gh-subscribe-input {
@@ -391,6 +406,10 @@ hr {
     font-size: var(--step-2);
 }
 
+.see-all-link:hover {
+    opacity: 1;
+}
+
 .see-all-link {
     display: inline-flex;
     align-items: center;
@@ -491,11 +510,19 @@ hr {
     opacity: 1;
 }
 
-.portfolio-link:hover .portfolio-title,
-.writing-link:hover .writing-title {
+.portfolio-title,
+.writing-title,
+.see-all-link {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
+    text-decoration-color: transparent;
+}
+
+.portfolio-link:hover .portfolio-title,
+.writing-link:hover .writing-title,
+.see-all-link:hover {
+    text-decoration-color: currentColor;
 }
 
 .portfolio-excerpt {
@@ -677,7 +704,11 @@ hr {
 
 .contact-dialog-close:hover {
     color: var(--color-primary-text);
-    background-color: var(--color-lighter-gray);
+    background-color: var(--color-fill-subtle);
+}
+
+.contact-dialog-close:active {
+    background-color: var(--color-fill-strong);
 }
 
 .contact-dialog-close svg {
@@ -689,4 +720,38 @@ hr {
     font-size: var(--step-0);
     line-height: var(--leading-snug);
     color: var(--color-secondary-text);
+}
+
+/* ===================================================
+   Motion: state changes ease in, only for people who
+   haven't asked their system to reduce motion
+=================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    .gh-btn,
+    .gh-content .kg-button-card a.kg-btn,
+    .contact-dialog-close {
+        transition: background-color var(--duration-fast) var(--ease-out);
+    }
+
+    .gh-head-menu a,
+    .gh-foot a,
+    .see-all-link,
+    .portfolio-title,
+    .writing-title,
+    .gh-content a:not([class]) {
+        transition-property: color, text-decoration-color, text-decoration-thickness;
+        transition-duration: var(--duration-fast);
+        transition-timing-function: var(--ease-out);
+    }
+
+    .contact-dialog[open],
+    .contact-dialog[open]::backdrop {
+        animation: fade-in var(--duration-base) var(--ease-out);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
 }

@@ -143,9 +143,15 @@
     background-color: var(--color-selection);
 }
 
-/* Link Hover State: Underline links on hover for better interactivity */
-.gh-content a:hover {
-    text-decoration: underline;
+/* Text links: a thin underline that thickens on hover (cards' links have classes) */
+.gh-content a:not([class]) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.gh-content a:not([class]):hover {
+    opacity: 1;
+    text-decoration-thickness: 2px;
 }
 
 /* ============================================
@@ -184,12 +190,15 @@ figcaption {
     font-size: var(--step--1);
     line-height: 1;
     border-radius: var(--radius-button);
-    transition: background-color var(--hover-duration);
 }
 
 .gh-content .kg-button-card a.kg-btn:hover {
     opacity: 1;
     background-color: var(--color-accent-hover);
+}
+
+.gh-content .kg-button-card a.kg-btn:active {
+    background-color: var(--color-accent-active);
 }
 
 /* ============================================

@@ -54,8 +54,10 @@
     --color-primary-text: var(--color-darker-gray);
     --color-secondary-text: rgba(0, 0, 0, 0.64);
     --color-border: rgba(0, 0, 0, 0.16);
-    --color-fill-subtle: rgba(0, 0, 0, 0.05);
+    --color-fill-subtle: rgba(0, 0, 0, 0.05);   /* hover fills, placeholders */
+    --color-fill-strong: rgba(0, 0, 0, 0.1);    /* pressed fills */
     --color-accent-hover: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
+    --color-accent-active: color-mix(in srgb, var(--ghost-accent-color) 75%, #000);
     --color-selection: lavender;
     --color-backdrop: rgba(0, 0, 0, 0.6);
 
@@ -81,7 +83,9 @@
     /* Interaction */
     --focus-ring: 2px solid var(--ghost-accent-color);
     --focus-ring-offset: 3px;
-    --hover-duration: 0.15s;
+    --duration-fast: 150ms;  /* hovers and presses */
+    --duration-base: 200ms;  /* dialog fade */
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Dark background colour chosen in Ghost: white ink */
@@ -90,6 +94,7 @@
     --color-secondary-text: rgba(255, 255, 255, 0.64);
     --color-border: rgba(255, 255, 255, 0.2);
     --color-fill-subtle: rgba(255, 255, 255, 0.08);
+    --color-fill-strong: rgba(255, 255, 255, 0.16);
     --color-lighter-gray: rgba(0, 0, 0, 0.1);
 }
 
