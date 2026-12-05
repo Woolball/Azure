@@ -89,6 +89,13 @@
             node.replaceWith(fragment);
         });
     });
+
+    // Trim each icon to its drawing, so the space next to it looks the same
+    // for every icon (some leave blank room inside their 16-unit square).
+    document.querySelectorAll('svg.bi').forEach(function (svg) {
+        const box = svg.getBBox();
+        if (box.width) svg.setAttribute('viewBox', box.x + ' 0 ' + box.width + ' 16');
+    });
 })();
 
 /* "On this page" contents for long articles: a list of the article's sections

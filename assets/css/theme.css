@@ -16,7 +16,7 @@
 
 /* Inline icons that replace emojis (assets/js/main.js) */
 .bi {
-    width: 1em;
+    width: auto; /* follows the viewBox, which main.js trims to the drawing */
     height: 1em;
     vertical-align: -0.125em;
     fill: currentColor;
