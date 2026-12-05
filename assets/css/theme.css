@@ -18,6 +18,7 @@
 .bi {
     width: auto; /* follows the viewBox, which main.js trims to the drawing */
     height: 1em;
+    margin-inline: var(--icon-bearing);
     vertical-align: -0.125em;
     fill: currentColor;
     color: var(--ghost-accent-color);

@@ -29,6 +29,7 @@
 
     --tracking-tight: -0.02em;   /* headings, logo */
     --tracking-display: -0.03em; /* hero and page titles */
+    --icon-bearing: 0.04em; /* side margin of inline icons: what a Manrope letter carries, so icon + space reads as a word space */
 
     /* Manrope is a variable font: content leads, chrome stays quiet */
     --weight-regular: 400;
