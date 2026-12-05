@@ -1,7 +1,7 @@
 {
     "name": "azure",
     "description": "A Ghost theme for professional portfolios",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "private": true,
     "engines": {
         "ghost": ">=6.0.0"
@@ -45,7 +45,8 @@
         "custom": {
             "background_color": {
                 "type": "color",
-                "default": "#ffffff"
+                "default": "#ffffff",
+                "description": "Page background. Text switches between dark and light to stay readable."
             },
             "navigation_layout": {
                 "type": "select",
@@ -54,7 +55,8 @@
                     "Logo in the middle",
                     "Stacked"
                 ],
-                "default": "Logo on the left"
+                "default": "Logo on the left",
+                "description": "Where the logo sits relative to the menu."
             },
             "typography": {
                 "type": "select",
@@ -63,25 +65,28 @@
                     "Elegant serif",
                     "Consistent mono"
                 ],
-                "default": "Modern sans-serif"
+                "default": "Modern sans-serif",
+                "description": "Typeface for the whole site."
             },
             "footer_text": {
                 "type": "text",
-                "description": "Optional text after the copyright line, whose year updates itself."
+                "description": "Shown after the site title and current year."
             },
             "contact_email": {
                 "type": "text",
-                "description": "Email for the contact pop-up. Leave empty to turn it off."
+                "description": "Opens a contact pop-up from the main button and links to #contact. Empty turns it off."
             },
             "primary_header": {
                 "type": "text",
                 "default": "Welcome to my site",
-                "group": "homepage"
+                "group": "homepage",
+                "description": "Homepage headline. Basic HTML allowed."
             },
             "secondary_header": {
                 "type": "text",
                 "default": "See my work and reach out to collaborate!",
-                "group": "homepage"
+                "group": "homepage",
+                "description": "Homepage intro. Basic HTML allowed; some emoji become icons."
             },
             "hero_layout": {
                 "type": "select",
@@ -90,51 +95,56 @@
                     "Image Right"
                 ],
                 "default": "Image Left",
-                "group": "homepage"
+                "group": "homepage",
+                "description": "Side of the publication cover image (Brand settings)."
             },
             "primary_cta_label": {
                 "type": "text",
                 "default": "Let's talk!",
-                "group": "homepage"
+                "group": "homepage",
+                "description": "Main button. Leave empty to hide it."
             },
             "primary_cta_link": {
                 "type": "text",
                 "default": "/contact",
-                "group": "homepage"
+                "group": "homepage",
+                "description": "Where the main button goes when no contact email is set."
             },
             "secondary_cta_label": {
                 "type": "text",
                 "default": "My services",
-                "group": "homepage"
+                "group": "homepage",
+                "description": "Second button. Leave empty to hide it."
             },
             "secondary_cta_link": {
                 "type": "text",
                 "default": "/services",
-                "group": "homepage"
+                "group": "homepage",
+                "description": "Where the second button goes."
             },
             "portfolio_title": {
                 "type": "text",
                 "default": "Projects",
                 "group": "homepage",
-                "description": "Portfolio section title"
+                "description": "Homepage section heading and the label above project titles."
             },
             "portfolio_link": {
                 "type": "text",
                 "default": "/projects",
                 "group": "homepage",
-                "description": "Portfolio page url"
+                "description": "Where \"See all\" goes. The list shows on the page with the slug \"projects\"."
             },
             "writings_title": {
                 "type": "text",
                 "default": "Writing",
                 "group": "homepage",
-                "description": "Writings section title"
+                "description": "Homepage section heading and the label above post titles."
             },
             "writings_link": {
                 "type": "text",
                 "default": "/writing",
                 "group": "homepage",
-                "description": "Writings page url"
+                "description": "Where \"See all\" goes. The list shows on the page with the slug \"writing\"."
             }
         }
     },

@@ -47,7 +47,7 @@
    Content
 ------------------------------- */
 .gh-content {
-    position: relative; /* anchors the contents list (theme.css, .gh-toc) */
+    position: relative; /* anchors the contents list (.gh-toc, end of this file) */
     margin-top: var(--space-l);
     font-size: var(--step-0);
     line-height: var(--leading-body);
