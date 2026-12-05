@@ -322,19 +322,16 @@ img {
     font-size: 1.4rem;
 }
 
-/* Keep the footer links on one line with dot separators on mobile
-   (Ghost's base styles stack them). */
+/* Keep the footer links in a row on mobile (Ghost's base styles stack them),
+   spaced by a gap rather than dots, so a wrapped line never starts with a dot. */
 @media (max-width: 767px) {
     .gh-foot-menu .nav {
         flex-direction: row;
+        column-gap: 2.4rem;
     }
 
     .gh-foot-menu .nav li + li {
         margin-top: 0;
-    }
-
-    .gh-foot-menu .nav li + li::before {
-        display: inline;
     }
 }
 
