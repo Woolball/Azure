@@ -68,7 +68,7 @@ Customize the theme by navigating to `Design & branding` in Ghost. The following
   - Modern sans-serif (default)
   - Elegant serif 
   - Consistent mono
-- **Footer Text**: Customize the text in the footer (defaults to site name + current year)
+- **Footer Text**: Optional text after the copyright line (site name + current year, always shown)
 - **Contact Email**: Address shown in the contact pop-up. The primary CTA button and any link to `#contact` open it. Leave empty to turn it off
 
 ### Navigation

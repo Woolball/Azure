@@ -87,11 +87,7 @@
             </nav>
 
             <div class="gh-copyright">
-                {{#if @custom.footer_text}}
-                    {{@custom.footer_text}}
-                {{else}}
-                    {{@site.title}} © {{date format="YYYY"}}
-                {{/if}}
+                {{@site.title}} © {{date format="YYYY"}}.{{#if @custom.footer_text}} {{@custom.footer_text}}{{/if}}
             </div>
         </div>
     </footer>
