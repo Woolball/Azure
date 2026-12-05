@@ -850,18 +850,45 @@
         navigation: auto;
     }
 
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-        animation-duration: var(--duration-page);
-        animation-timing-function: var(--ease-out);
+    ::view-transition-group(*) {
+        animation-duration: var(--duration-move);
+        animation-timing-function: var(--ease-in-out);
     }
 
-    /* The image keeps its crop while it changes shape */
+    /* The old page fades out quickly and the new one in, so the two
+       pages' text never shows through each other for long */
+    ::view-transition-old(root) {
+        animation: fade-out var(--duration-fast) var(--ease-out) both;
+    }
+
+    ::view-transition-new(root) {
+        animation: fade-in var(--duration-page) var(--ease-out) both;
+    }
+
+    /* The header is the same on every page: it stays put */
+    .gh-head {
+        view-transition-name: site-header;
+    }
+
+    ::view-transition-group(site-header),
+    ::view-transition-old(site-header),
+    ::view-transition-new(site-header) {
+        animation: none;
+    }
+
+    ::view-transition-old(site-header) {
+        display: none;
+    }
+
+    /* The image moves as one picture, without crossfading two crops: the new
+       page's image covers the card's, which only shows while the new one
+       is still loading. Both keep their crop as the shape changes. */
     ::view-transition-old(page-image),
     ::view-transition-new(page-image) {
         height: 100%;
         object-fit: cover;
+        mix-blend-mode: normal;
+        animation: none;
     }
 }
 
@@ -873,6 +900,12 @@
 
 @keyframes fade-in {
     from {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-out {
+    to {
         opacity: 0;
     }
 }
