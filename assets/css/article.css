@@ -181,6 +181,17 @@ figcaption {
     padding: 0;
 }
 
+/* Ghost's button card looks like the theme's .gh-btn. Ghost loads its card
+   CSS after this file, so the selector out-specifies .kg-button-card a.kg-btn */
+.gh-content .kg-button-card a.kg-btn {
+    height: auto;
+    padding: 0.75em 1.15em;
+    font-family: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    border-radius: var(--radius-button);
+}
+
 /* ============================================
    List and Horizontal Rule Styling
 ============================================ */
