@@ -21,6 +21,9 @@
     --radius: 4px;
     --radius-button: 6px;
     --radius-hero: 8px;
+    --focus-ring: 2px solid var(--ghost-accent-color);
+    --focus-ring-offset: 3px;
+    --hover-duration: 0.15s;
 }
 
 :root.has-light-text {
@@ -66,6 +69,12 @@ img {
     color: var(--ghost-accent-color);
 }
 
+/* One visible keyboard focus style everywhere (mouse clicks don't show it) */
+:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
 /* ===================================================
    Header
 =================================================== */
@@ -101,6 +110,56 @@ img {
 
 .gh-head-menu a {
     color: inherit;
+}
+
+/* "You are here" in the main menu */
+.gh-head-menu .nav-current a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+}
+
+/* Without JavaScript: Ghost hides the desktop menu until its dropdown script
+   runs, and the mobile menu needs the burger. Show the menu either way. */
+@media (scripting: none) {
+    body:not(.is-dropdown-loaded) .gh-head-menu .nav > li {
+        opacity: 1;
+    }
+}
+
+@media (scripting: none) and (max-width: 767px) {
+    #gh-head {
+        height: auto;
+    }
+
+    #gh-head .gh-head-inner {
+        gap: 0;
+    }
+
+    .gh-burger {
+        display: none;
+    }
+
+    #gh-head .gh-head-menu {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    #gh-head .nav {
+        flex-wrap: wrap;
+        gap: 0.8rem 2.4rem;
+        padding-bottom: 1.6rem;
+    }
+
+    #gh-head .nav li {
+        opacity: 1;
+        transform: none;
+    }
+
+    #gh-head .nav a {
+        font-size: 1.6rem;
+    }
 }
 
 @media (max-width: 991px) {
@@ -190,6 +249,21 @@ img {
     background-color: transparent;
     color: var(--color-primary-text);
     border: 1px solid var(--color-primary-text);
+}
+
+/* Visible hover: primary darkens, secondary gets a light fill */
+.gh-btn {
+    transition: background-color var(--hover-duration);
+}
+
+.gh-primary-btn:hover {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
+}
+
+.gh-header-buttons .gh-secondary-btn:hover {
+    opacity: 1;
+    background-color: var(--color-lighter-gray);
 }
 
 .gh-subscribe-input {
@@ -305,7 +379,8 @@ img {
 
 .gh-foot-inner {
     display: flex;
-    width: var(--max-article-width);
+    width: 100%;
+    max-width: var(--max-article-width);
     flex-direction: column;
     gap: 8px;
     align-items: center;
@@ -349,6 +424,18 @@ img {
 
 .section-title {
     margin: 0;
+}
+
+.see-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.see-all-icon {
+    width: 0.75em;
+    height: 0.75em;
+    fill: currentColor;
 }
 
 /* ===================================================
@@ -402,6 +489,29 @@ img {
     font-weight: 600;
     margin: 0.5rem 0;
     color: var(--color-darker-gray);
+}
+
+/* Cards are one link each. Hover underlines the title instead of fading the
+   whole card (Ghost's default); keyboard focus outlines the whole card. */
+.portfolio-link {
+    display: block;
+}
+
+.portfolio-link,
+.writing-link {
+    border-radius: var(--radius);
+}
+
+.portfolio-link:hover,
+.writing-link:hover {
+    opacity: 1;
+}
+
+.portfolio-link:hover .portfolio-title,
+.writing-link:hover .writing-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
 }
 
 .portfolio-excerpt {

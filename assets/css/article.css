@@ -51,16 +51,6 @@
     margin-right: auto;
 }
 
-/* Spacing for paragraphs immediately following headings */
-/* Default from clamp(1.2rem, 3vw, 1.8rem) */
-.gh-content h1 + p,
-.gh-content h2 + p,
-.gh-content h3 + p,
-.gh-content h4 + p,
-.gh-content h5 + p {
-    margin-top: 1.8rem;
-}
-
 /* ============================================
    Typography Overrides for Article Content
 ============================================ */
@@ -77,26 +67,23 @@
     color: var(--color-primary-text);
     text-rendering: optimizeLegibility;
     font-weight: 700;
-    margin-top: 5.6rem;
-    margin-bottom: 1.6rem;
 }
+
+/* Heading spacing comes from Ghost's base (.gh-content > [id]): 1.6em above,
+   0.8em to the next element. Restyle it there, with matching specificity. */
 
 .gh-content h1 {
     font-size: 48px;
-    margin-bottom: 8px;
 }
 
 .gh-content h2 {
     font-size: 32px;
     line-height: 1.25;
     letter-spacing: -0.03em;
-    margin-bottom: 16px;
 }
 
 .gh-content h3 {
     font-size: 28px;
-    margin-top: 4rem;
-    margin-bottom: 1.2rem;
 }
 
 /* -------------------------------
@@ -190,6 +177,12 @@ figcaption {
     font-size: 1.6rem;
     line-height: 1;
     border-radius: var(--radius-button);
+    transition: background-color var(--hover-duration);
+}
+
+.gh-content .kg-button-card a.kg-btn:hover {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
 }
 
 /* ============================================
@@ -255,13 +248,6 @@ figcaption {
     }
     .gh-content p {
         margin-top: clamp(2.6rem, 6vw, 3rem);
-    }
-    .gh-content h1 + p,
-    .gh-content h2 + p,
-    .gh-content h3 + p,
-    .gh-content h4 + p,
-    .gh-content h5 + p {
-        margin-top: clamp(1.2rem, 3vw, 1.8rem);
     }
     .gh-content blockquote {
         font-size: clamp(2.5rem, 2.5vw, 2.8rem);
