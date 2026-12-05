@@ -1,7 +1,8 @@
 /* Build entry: compiled to assets/built/screen.css (see gulpfile.js).
-   Order matters: Ghost base styles, then fonts, then the theme, then
+   Order matters: Ghost base styles, then design tokens, fonts, the theme, then
    article typography, which refines the theme for posts and pages. */
 @import "@tryghost/shared-theme-assets/assets/css/v1/screen.css";
+@import "tokens.css";
 @import "fonts.css";
 @import "theme.css";
 @import "article.css";

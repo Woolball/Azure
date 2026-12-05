@@ -1,41 +1,4 @@
 /* ===================================================
-   Design tokens
-=================================================== */
-:root {
-    --font-sans: Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
-    --font-serif: Libre Baskerville, Georgia, Times, serif;
-    --font-mono: JetBrains Mono, Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
-    --color-darker-gray: rgba(0, 0, 0, 0.9);
-    --color-primary-text: var(--color-darker-gray);
-    --color-secondary-text-dark: rgba(0, 0, 0, 0.64);
-    --color-secondary-text-light: rgba(255, 255, 255, 0.64);
-    --color-secondary-text: var(--color-secondary-text-dark);
-    --color-border: rgba(0, 0, 0, 0.16);
-    --color-fill-subtle: rgba(0, 0, 0, 0.05);
-    --gap: clamp(30px, 2.2rem + 2.4vw, 64px);
-    --head-nav-gap: 32px;
-    --container-width: 1140px;
-    --max-article-width: 700px;
-    --dialog-width: 460px;
-    --content-font-size: clamp(1.7rem, 0.38vw + 1.4rem, 2rem);
-    --header-spacing: clamp(4.8rem, 4rem + 2.5vw, 8rem);
-    --radius: 4px;
-    --radius-button: 6px;
-    --radius-hero: 8px;
-    --focus-ring: 2px solid var(--ghost-accent-color);
-    --focus-ring-offset: 3px;
-    --hover-duration: 0.15s;
-}
-
-:root.has-light-text {
-    --color-lighter-gray: rgba(0, 0, 0, 0.1);
-    --color-darker-gray: #fff;
-    --color-secondary-text: var(--color-secondary-text-light);
-    --color-border: rgba(255, 255, 255, 0.2);
-    --color-fill-subtle: rgba(255, 255, 255, 0.08);
-}
-
-/* ===================================================
    Base
 =================================================== */
 body {
@@ -187,7 +150,7 @@ hr {
     width: 100%;
     object-fit: cover;
     border-radius: var(--radius-hero);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-mid);
 }
 
 .has-image-right .gh-about-image {
@@ -261,7 +224,7 @@ hr {
 
 .gh-primary-btn:hover {
     opacity: 1;
-    background-color: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
+    background-color: var(--color-accent-hover);
 }
 
 .gh-header-buttons .gh-secondary-btn:hover {
@@ -284,7 +247,7 @@ hr {
     cursor: pointer;
     background-color: var(--color-border);
     border: 0;
-    border-radius: 72px;
+    border-radius: var(--radius-pill);
 }
 
 .gh-subscribe-input .gh-btn {
@@ -326,7 +289,7 @@ hr {
 
 @media (max-width: 767px) {
     .gh-about-image {
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        box-shadow: var(--shadow-low);
     }
 }
 
@@ -668,11 +631,11 @@ hr {
     background: var(--background-color);
     border: 0;
     border-radius: var(--radius-button);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-high);
 }
 
 .contact-dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--color-backdrop);
 }
 
 /* Title and close button share one row; the button's padding hangs into the
@@ -719,25 +682,4 @@ hr {
     font-size: 1.7rem;
     line-height: 1.5;
     color: var(--color-secondary-text);
-}
-
-/* ===================================================
-   Container widths
-=================================================== */
-@media (max-width: 1032px) {
-    :root {
-        --container-width: 960px;
-    }
-}
-
-@media (max-width: 991px) {
-    :root {
-        --container-width: 728px;
-    }
-}
-
-@media (max-width: 767px) {
-    :root {
-        --container-width: 100%;
-    }
 }

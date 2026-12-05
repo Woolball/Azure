@@ -38,7 +38,7 @@
     display: block;
     margin-left: auto;
     margin-right: auto;
-    border-radius: 6px;
+    border-radius: var(--radius);
 }
 
 /* Main Content Styling: Improved readability with refined font size and line-height */
@@ -101,27 +101,27 @@
 ------------------------------- */
 .gh-content blockquote {
     font-size: 2.8rem;  /* default max from clamp(2.5rem, 2.5vw, 2.8rem) */
-    color: rgba(0, 0, 0, 0.68);
+    color: var(--color-secondary-text);
     margin-top: 3.5rem;  /* default max from clamp(3rem, 2.5vw, 4.8rem) */
     padding-left: 30px;
-    border-left: 4px solid rgba(0, 0, 0, 0.15);
+    border-left: 4px solid var(--color-border);
 }
 
 /* -------------------------------
    Inline Code
 ------------------------------- */
 .gh-content code {
-    background: rgba(0, 0, 0, 0.05);
+    background: var(--color-fill-subtle);
     padding: 3px 5px;
     font-size: 18px;
-    border-radius: 2px;
+    border-radius: var(--radius);
 }
 
 /* -------------------------------
    Preformatted Text
 ------------------------------- */
 .gh-content pre {
-    background: rgba(0, 0, 0, 0.05);
+    background: var(--color-fill-subtle);
     padding: 20px;
     font-size: 16px;
     overflow-x: auto;
@@ -133,7 +133,7 @@
 
 /* Custom Text Selection: Enhances user experience when selecting text */
 .gh-content ::selection {
-    background-color: lavender;
+    background-color: var(--color-selection);
 }
 
 /* Link Hover State: Underline links on hover for better interactivity */
@@ -182,7 +182,7 @@ figcaption {
 
 .gh-content .kg-button-card a.kg-btn:hover {
     opacity: 1;
-    background-color: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
+    background-color: var(--color-accent-hover);
 }
 
 /* ============================================

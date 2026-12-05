@@ -1,0 +1,74 @@
+/* ===================================================
+   Design tokens: the one place for the theme's design values.
+   Components use these roles, never raw colours, shadows or radii.
+   Names Ghost's base CSS also reads (--color-darker-gray, --gap,
+   --container-width, --font-*…) are kept so its styles follow along.
+=================================================== */
+:root {
+    /* Type */
+    --font-sans: Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+    --font-serif: Libre Baskerville, Georgia, Times, serif;
+    --font-mono: JetBrains Mono, Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
+
+    /* Colour: black ink at set strengths on the background colour.
+       :root.has-light-text below swaps them for white ink. */
+    --color-darker-gray: rgba(0, 0, 0, 0.9);
+    --color-primary-text: var(--color-darker-gray);
+    --color-secondary-text: rgba(0, 0, 0, 0.64);
+    --color-border: rgba(0, 0, 0, 0.16);
+    --color-fill-subtle: rgba(0, 0, 0, 0.05);
+    --color-accent-hover: color-mix(in srgb, var(--ghost-accent-color) 85%, #000);
+    --color-selection: lavender;
+    --color-backdrop: rgba(0, 0, 0, 0.6);
+
+    /* Elevation */
+    --shadow-low: 0 2px 6px rgba(0, 0, 0, 0.06);
+    --shadow-mid: 0 4px 10px rgba(0, 0, 0, 0.08);
+    --shadow-high: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+    /* Shape */
+    --radius: 4px;
+    --radius-button: 6px;
+    --radius-hero: 8px;
+    --radius-pill: 72px;
+
+    /* Layout */
+    --container-width: 1140px;
+    --max-article-width: 700px;
+    --dialog-width: 460px;
+    --gap: clamp(30px, 2.2rem + 2.4vw, 64px);
+    --head-nav-gap: 32px;
+    --header-spacing: clamp(4.8rem, 4rem + 2.5vw, 8rem);
+
+    /* Interaction */
+    --focus-ring: 2px solid var(--ghost-accent-color);
+    --focus-ring-offset: 3px;
+    --hover-duration: 0.15s;
+}
+
+/* Dark background colour chosen in Ghost: white ink */
+:root.has-light-text {
+    --color-darker-gray: #fff;
+    --color-secondary-text: rgba(255, 255, 255, 0.64);
+    --color-border: rgba(255, 255, 255, 0.2);
+    --color-fill-subtle: rgba(255, 255, 255, 0.08);
+    --color-lighter-gray: rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1032px) {
+    :root {
+        --container-width: 960px;
+    }
+}
+
+@media (max-width: 991px) {
+    :root {
+        --container-width: 728px;
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --container-width: 100%;
+    }
+}
