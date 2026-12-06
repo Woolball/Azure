@@ -476,7 +476,7 @@ figcaption {
     border-radius: var(--radius-button);
     box-shadow: var(--shadow-high);
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(var(--space-3xs));
 }
 
 .is-head-middle-logo .gh-dropdown {
@@ -585,7 +585,7 @@ figcaption {
 
     #gh-head .nav li {
         opacity: 0;
-        transform: translateY(-4px);
+        transform: translateY(var(--space-xs));
     }
 
     #gh-head .gh-head-actions {
@@ -594,7 +594,7 @@ figcaption {
 
     #gh-head :is(.gh-head-btn, .gh-head-link) {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(var(--space-xs));
     }
 
     #gh-head .gh-head-btn {

@@ -41,7 +41,7 @@ A minimal [Ghost](https://ghost.org) theme for professional portfolios: your pro
 
 - **Reading:** a 700px column with fluid type, wide and full-width images, an image lightbox, and clean print and PDF output.
 - **Finding your way:** a label above each title that links back to its list, dates on posts, an "On this page" list beside long articles on wide screens, and two more projects or posts at the end of each one. Projects also end with a short contact prompt.
-- **Motion:** a clicked card gives a short pulse, and pages glide a little along one axis: up into a new page, down on the way back. In browsers with View Transitions; none for visitors who prefer reduced motion.
+- **Motion:** a clicked card gives a short pulse, and pages glide a little along one axis: up into a new page, down on the way back. The mobile menu and contact pop-up arrive the same way. In browsers with View Transitions; none for visitors who prefer reduced motion.
 - **Icons:** these emoji in the hero intro and in content become accent-coloured line icons: 🔍 🛠️ 🚀 ✨ 🧭 👥 👇 🎨 🦋 (the butterfly shows a briefcase).
 - **Accessible:** skip link, keyboard-friendly menu and pop-up, WCAG AA contrast, ordered headings.
 - **Light and private:** responsive WebP images, self-hosted fonts and a single script. The theme loads nothing from other servers (Ghost itself adds its search script).

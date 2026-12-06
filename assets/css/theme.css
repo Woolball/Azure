@@ -814,33 +814,66 @@
         transition-timing-function: var(--ease-out);
     }
 
-    /* Ghost's header: burger lines cross, the menu dropdown and the
-       mobile menu's links slide in */
+    /* One language for everything that appears: it fades in while rising
+       --space-xs (or --space-3xs for small menus) with --ease-out, and leaves
+       faster than it came, by fading. The burger's lines cross as the
+       mobile menu's links arrive together, like a page. */
     .gh-burger::before,
     .gh-burger::after {
-        transition: all 0.2s cubic-bezier(0.04, 0.04, 0.12, 0.96) 0.1008s;
+        transition-property: top, bottom, transform;
+        transition-duration: var(--duration-base);
+        transition-timing-function: var(--ease-out);
     }
 
+    .is-head-open #gh-head :is(.nav li, .gh-head-btn, .gh-head-link) {
+        transition-property: opacity, transform;
+        transition-duration: var(--duration-page);
+        transition-timing-function: var(--ease-out);
+    }
+
+    /* Ghost's "…" menu, for menus too long for the header */
     .gh-dropdown {
-        transition: opacity 0.3s, transform 0.2s;
+        transition-property: opacity, transform, visibility;
+        transition-duration: var(--duration-fast);
+        transition-timing-function: var(--ease-out);
     }
 
-    .is-head-open #gh-head .nav li {
-        transition: transform 0.2s, opacity 0.2s;
+    .is-dropdown-open .gh-dropdown {
+        transition-duration: var(--duration-base);
     }
 
-    .is-head-open #gh-head :is(.gh-head-btn, .gh-head-link) {
-        transition: transform 0.4s, opacity 0.4s;
-        transition-delay: 0.2s;
-    }
-
-    .is-head-open #gh-head .gh-head-link {
-        transition-delay: 0.4s;
+    /* Contact pop-up. Fading out needs `overlay` (Chrome, Edge): elsewhere it
+       closes at once, because its box would jump out of place while fading. */
+    .contact-dialog,
+    .contact-dialog::backdrop {
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-out);
     }
 
     .contact-dialog[open],
     .contact-dialog[open]::backdrop {
-        animation: fade-in var(--duration-base) var(--ease-out);
+        opacity: 1;
+        transition-property: opacity, transform;
+        transition-duration: var(--duration-base);
+    }
+
+    @starting-style {
+        .contact-dialog[open],
+        .contact-dialog[open]::backdrop {
+            opacity: 0;
+        }
+
+        .contact-dialog[open] {
+            transform: translateY(var(--space-xs));
+        }
+    }
+
+    @supports (overlay: auto) {
+        .contact-dialog,
+        .contact-dialog::backdrop {
+            transition-property: opacity, display, overlay;
+            transition-behavior: allow-discrete;
+        }
     }
 
     /* Page transitions (cross-document View Transitions, where supported):
@@ -884,12 +917,6 @@
 
     .is-opening :is(.portfolio-image, .writing-media) {
         animation: card-pulse var(--duration-page) var(--ease-out);
-    }
-}
-
-@keyframes fade-in {
-    from {
-        opacity: 0;
     }
 }
 
