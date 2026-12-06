@@ -844,26 +844,19 @@
     }
 
     /* Page transitions (cross-document View Transitions, where supported):
-       pages crossfade, and the image of the project or post card that was
-       clicked moves into place as the new page's feature image. The script
-       in assets/js/main.js names the clicked card's image "page-image". */
+       a hint, not a choreography. The clicked card gives a short pulse
+       (assets/js/main.js adds .is-opening), the old page fades and the new
+       one fades in while rising a little, as if coming forward. */
     @view-transition {
         navigation: auto;
     }
 
-    ::view-transition-group(*) {
-        animation-duration: var(--duration-move);
-        animation-timing-function: var(--ease-in-out);
-    }
-
-    /* The old page fades out quickly and the new one in, so the two
-       pages' text never shows through each other for long */
     ::view-transition-old(root) {
         animation: fade-out var(--duration-fast) var(--ease-out) both;
     }
 
     ::view-transition-new(root) {
-        animation: fade-in var(--duration-page) var(--ease-out) both;
+        animation: page-in var(--duration-page) var(--ease-out) both;
     }
 
     /* The header is the same on every page: it stays put */
@@ -881,21 +874,8 @@
         display: none;
     }
 
-    /* The image moves as one picture, without crossfading two crops: the new
-       page's image covers the card's, which only shows while the new one
-       is still loading. Both keep their crop as the shape changes. */
-    ::view-transition-old(page-image),
-    ::view-transition-new(page-image) {
-        height: 100%;
-        object-fit: cover;
-        mix-blend-mode: normal;
-        animation: none;
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .gh-article-header.gh-canvas .gh-article-image img {
-        view-transition-name: page-image;
+    .is-opening :is(.portfolio-image, .writing-media) {
+        animation: card-pulse var(--duration-page) var(--ease-out);
     }
 }
 
@@ -908,5 +888,18 @@
 @keyframes fade-out {
     to {
         opacity: 0;
+    }
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-xs));
+    }
+}
+
+@keyframes card-pulse {
+    40% {
+        transform: scale(0.97);
     }
 }

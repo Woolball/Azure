@@ -156,39 +156,20 @@
     markCurrent();
 })();
 
-/* Page transitions: when a project or post card is clicked, its image is the
-   one that moves into the new page's feature image (theme.css names that
-   image "page-image"). This page's own feature image is unnamed first, so
-   only the clicked card's image moves. Runs only when the browser is making
-   a transition, so not with reduced motion or where unsupported. */
+/* Page transitions: a clicked project or post card gives a short pulse while
+   the next page loads (theme.css animates .is-opening, only when motion is
+   welcome). Clicks that open a new tab or window are left alone. */
 (function () {
-    if (!('onpageswap' in window)) return;
+    const links = document.querySelectorAll('.portfolio-link, .writing-link');
+    if (!links.length) return;
 
-    let named = [];
-    function setName(element, name) {
-        element.style.viewTransitionName = name;
-        named.push(element);
-    }
-
-    window.addEventListener('pageswap', function (event) {
-        // Clear names from an earlier transition (the page may come back from the back/forward cache)
-        named.forEach(function (element) {
-            element.style.viewTransitionName = '';
+    links.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            link.classList.add('is-opening');
         });
-        named = [];
-        if (!event.viewTransition || !event.activation || !event.activation.entry) return;
-
-        const feature = document.querySelector('.gh-article-header.gh-canvas .gh-article-image img');
-        if (feature) setName(feature, 'none');
-
-        const target = new URL(event.activation.entry.url).pathname;
-        const links = document.querySelectorAll('.portfolio-link, .writing-link');
-        for (const link of links) {
-            const image = link.querySelector('img');
-            if (image && new URL(link.href).pathname === target) {
-                setName(image, 'page-image');
-                break;
-            }
-        }
+        link.addEventListener('animationend', function () {
+            link.classList.remove('is-opening');
+        });
     });
 })();

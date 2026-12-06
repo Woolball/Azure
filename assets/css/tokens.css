@@ -96,10 +96,8 @@
     --tap-target: 44px;      /* minimum comfortable touch size */
     --duration-fast: 150ms;  /* hovers and presses */
     --duration-base: 200ms;  /* dialog fade */
-    --duration-page: 300ms;  /* page transitions: fades */
-    --duration-move: 400ms;  /* page transitions: an image moving into place */
+    --duration-page: 300ms;  /* page transitions and the card pulse */
     --ease-out: cubic-bezier(0.2, 0, 0, 1);
-    --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1); /* things that travel: even speed, no lurch or stall */
 }
 
 /* Dark background colour chosen in Ghost: white ink */
