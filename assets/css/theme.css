@@ -844,15 +844,23 @@
     }
 
     /* Page transitions (cross-document View Transitions, where supported):
-       a hint, not a choreography. The clicked card gives a short pulse
-       (assets/js/main.js adds .is-opening), the old page fades and the new
-       one fades in while rising a little, as if coming forward. */
+       a hint of direction, not a literal move. The clicked card gives a short
+       pulse (assets/js/main.js adds .is-opening), then the page moves a little
+       along one axis: up into a new page, down on the way back (default.hbs
+       marks back navigations). The old page fades out before the new one
+       fades in, so their text doesn't overlap. */
     @view-transition {
         navigation: auto;
     }
 
+    html:active-view-transition-type(back) {
+        --page-direction: -1;
+    }
+
     ::view-transition-old(root) {
-        animation: fade-out var(--duration-fast) var(--ease-out) both;
+        animation:
+            fade-out var(--duration-fast) var(--ease-out) both,
+            page-out var(--duration-page) var(--ease-out) both;
     }
 
     ::view-transition-new(root) {
@@ -891,10 +899,20 @@
     }
 }
 
+/* Pages travel --space-xs along the vertical axis: --page-direction is 1
+   going forward (up), -1 going back (down) */
+@keyframes page-out {
+    to {
+        transform: translateY(calc(var(--space-xs) * var(--page-direction, 1) * -1));
+    }
+}
+
+/* The new page waits, hidden, while the old one clears, then glides in */
 @keyframes page-in {
-    from {
+    from,
+    20% {
         opacity: 0;
-        transform: translateY(var(--space-xs));
+        transform: translateY(calc(var(--space-xs) * var(--page-direction, 1)));
     }
 }
 
